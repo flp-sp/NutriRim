@@ -1,10 +1,10 @@
 # Contexto do projeto
 - Nome: NutriRim
-- Descrição:
+- Descrição: Sistema de acompanhamento de pacientes renais
 
 ## Informações do projeto
 ### Requisitos
-Olhe `docs/REQUISITOS.md`
+Os requisitos estão em `docs/REQUISITOS.md`, as especificações podem ser achadas em `docs/SPECS`
 
 ### Prototipos de tela
 > [!IMPORTANT]

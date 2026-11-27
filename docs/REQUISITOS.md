@@ -13,10 +13,6 @@ Sistema para gerenciamento de pacientes por nutricionistas e assistente alimenta
 | RF03 | Cadastrar paciente | O sistema deve permitir que o nutricionista cadastre pacientes por meio do seu painel. |
 | RNF01 | Credenciais | O paciente poderá acessar o sistema usando seu e-mail e uma senha gerada pelo sistema. |
 
-**Dados utilizados:**
-
-> A ser definido
-
 ## Paciente verifica sua refeição
 
 | ID | Nome | Descrição |
@@ -26,10 +22,6 @@ Sistema para gerenciamento de pacientes por nutricionistas e assistente alimenta
 | RF06 | Retornar saída | O sistema deve exibir a resposta do modelo de linguagem na saída do chatbot. |
 | RF07 | Salvar saída | O sistema deve tratar a resposta do modelo, extraindo as informações por meio de fatiamento de strings (slicing), e salvá-las no banco de dados. |
 | RNF02 | Modelo | A definir. Sugestão: Gemini Free. |
-
-**Dados importantes para a resposta:**
-
-> A ser definido
 
 ## Dashboard de consumo diário
 
