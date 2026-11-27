@@ -1,6 +1,6 @@
 # Especificação
 - Nome: Autenticação dos usuários `nutricionistas`
-- Descrição: Essa especificação vai tratar do fluxo de login e signin dos usuários do tipo nutricionista
+- Descrição: Esta especificação trata do fluxo de login e cadastro dos usuários do tipo nutricionista
 - Status: não iniciada
 - Requisitos relacionados: `RF01` e `RF02`
 
@@ -10,7 +10,7 @@ Por padrão o aplicativo abre na tela de login
 Dados exigidos:
 - Nome completo
 - Email
-- Senha (8 caracteres letras e números)
+- Senha (mínimo de 8 caracteres, letras e números)
 
 Cria um novo registro de nutricionista e volta para login
 
@@ -19,6 +19,6 @@ Cria um novo registro de nutricionista e volta para login
 ## Login
 Dados exigidos:
 - Email
-- Senha (8 caracteres letras e números)
+- Senha (mínimo de 8 caracteres, letras e números)
 
 > Deve ter um botão para ir para tela de cadastro caso não tenha conta

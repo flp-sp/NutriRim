@@ -1,0 +1,35 @@
+@startuml
+title NutriRim - Casos de uso
+
+left to right direction
+
+actor Nutricionista
+actor Paciente
+actor "Gemini Free" as Gemini
+
+rectangle "NutriRim" {
+  usecase "Realizar login" as UC01
+  usecase "Cadastrar nutricionista" as UC02
+  usecase "Cadastrar paciente" as UC03
+  usecase "Descrever refeição" as UC04
+  usecase "Processar descrição" as UC05
+  usecase "Exibir resposta" as UC06
+  usecase "Salvar refeição" as UC07
+  usecase "Tirar dúvidas" as UC08
+  usecase "Ver dashboard de consumo diário" as UC09
+}
+
+Nutricionista --> UC01
+Nutricionista --> UC02
+Nutricionista --> UC03
+Paciente --> UC01
+Paciente --> UC04
+Paciente --> UC08
+Paciente --> UC09
+
+UC04 ..> UC05 : <<include>>
+UC05 ..> UC06 : <<include>>
+UC06 ..> UC07 : <<include>>
+UC05 --> Gemini
+UC08 --> Gemini
+@enduml

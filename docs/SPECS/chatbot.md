@@ -1,17 +1,17 @@
 # Especificação
 - Nome: Chatbot para dúvidas e registro de alimento
-- Descrição: Essa especificação vai ser responsável pelo chatbot de IA para dúvidas sobre a rotina alimentar e tratamento do registro da alimentação
+- Descrição: Esta especificação trata do chatbot de IA para dúvidas sobre a rotina alimentar e do registro da alimentação
 - Status: não iniciada
-- Requisitos relacionados: `RF03` e `RNF01`
+- Requisitos relacionados: `RF04`, `RF05`, `RF06`, `RF07` e `RNF02`
 
 ## Como funciona
-API gratuita do gemini, chave guardada no .env.
+API gratuita do Gemini (Gemini Free), com a chave guardada no `.env`.
 
 ## Registro de alimento
-Um prompt deve ser injetado na API com a entrada do usuário descrevendo sua refeição e falando como deve ser a saída, tem que ser uma saída estruturada específica para funcionar com o slicing de strings para mandar pro banco de dados, a resposta para o sistema deve ser um json seguindo o exemplo:
+Um prompt é enviado à API com a descrição da refeição feita pelo paciente e com a instrução sobre o formato da saída. A resposta deve ser um JSON seguindo o exemplo:
+
 ```json
 {
-  "id_paciente": 1, // Sujeito a alteração caso seja melhor o sistema passar o id do paciente do que o modelo
   "descricao": "Arroz branco, frango grelhado e salada de alface",
   "calorias": 520.0,
   "proteina": 32.5,
@@ -20,7 +20,8 @@ Um prompt deve ser injetado na API com a entrada do usuário descrevendo sua ref
   "fosforo": 340.0
 }
 ```
-O sistema trata isso e salva em um registro na tabela refeição
+
+O sistema interpreta o JSON e salva um registro na tabela `refeicao`, associando-o ao paciente autenticado. O `id_paciente` não faz parte da resposta do modelo: o sistema o informa ao salvar no banco.
 
 ## Tirar dúvidas
-Prompts do usuário normais com dúvidas devem receber os dados completos do, incluindo metrica diária como contexto para o modelo. Além de manter 5 mensagens anteriores no contexto para memória.
+Dúvidas do paciente devem receber como contexto os dados completos do paciente, incluindo a métrica diária. As 5 mensagens anteriores ficam em memória da sessão.

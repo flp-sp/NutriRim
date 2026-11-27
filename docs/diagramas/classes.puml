@@ -1,0 +1,89 @@
+@startuml
+title NutriRim - Diagrama de classes
+
+class Nutricionista {
+  -id_nutricionista: int
+  -nome: String
+  -email: String
+  -senha_hash: String
+  +cadastrarPaciente(): void
+}
+
+class Paciente {
+  -id_paciente: int
+  -id_nutricionista: int
+  -login: String
+  -nome_completo: String
+  -data_nascimento: LocalDate
+  -sexo: String
+  -senha_hash: String
+  -estagio_doenca: String
+  -modalidade_tratamento: String
+  -outras_doencas: String
+  -alergia_intolerancia: String
+  -preferencias_alimentares: String
+  -medicamentos: String
+  -peso_kg: double
+  -altura_cm: double
+  -data_medicao: LocalDate
+  -potassio: double
+  -fosforo: double
+  -tfge: double
+  -data_exame: LocalDate
+  -limite_proteina: double
+  -limite_sodio: double
+  -limite_potassio: double
+  -limite_fosforo: double
+  -limite_liquidos: double
+  -data_inicio_prescricao: LocalDate
+  +calcularImc(): double
+}
+
+class Refeicao {
+  -id_refeicao: int
+  -id_paciente: int
+  -descricao: String
+  -calorias: double
+  -proteina: double
+  -sodio: double
+  -potassio: double
+  -fosforo: double
+  -data_hora: LocalDateTime
+}
+
+class MetricaDiaria {
+  -id_metrica: int
+  -id_paciente: int
+  -data: LocalDate
+  -total_proteina: double
+  -total_sodio: double
+  -total_potassio: double
+  -total_fosforo: double
+}
+
+interface "DAO<T>" as DAO {
+  +salvar(t: T): void
+  +buscarPorId(id: int): T
+  +listar(): List<T>
+  +atualizar(t: T): void
+  +excluir(id: int): void
+}
+
+class NutricionistaDAO
+class PacienteDAO
+class RefeicaoDAO
+class MetricaDiariaDAO
+
+Nutricionista "1" --> "0..*" Paciente
+Paciente "1" --> "0..*" Refeicao
+Paciente "1" --> "0..*" MetricaDiaria
+
+DAO <|.. NutricionistaDAO
+DAO <|.. PacienteDAO
+DAO <|.. RefeicaoDAO
+DAO <|.. MetricaDiariaDAO
+NutricionistaDAO ..> Nutricionista
+PacienteDAO ..> Paciente
+RefeicaoDAO ..> Refeicao
+MetricaDiariaDAO ..> MetricaDiaria
+@enduml
