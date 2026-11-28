@@ -26,6 +26,12 @@
     </HBox>
     <Label fx:id="etiquetaArea" styleClass="etiqueta-area"/>
 
+    <VBox fx:id="menu" spacing="4">
+        <padding>
+            <Insets top="12"/>
+        </padding>
+    </VBox>
+
     <Region VBox.vgrow="ALWAYS"/>
 
     <VBox styleClass="usuario-lateral" spacing="12">

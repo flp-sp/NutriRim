@@ -285,3 +285,51 @@
     -fx-text-fill: -nr-texto;
     -fx-font-weight: bold;
 }
+
+/* Menu da barra lateral */
+.item-menu {
+    -fx-background-color: transparent;
+    -fx-background-radius: 8;
+    -fx-text-fill: rgba(255, 255, 255, 0.85);
+    -fx-font-size: 14px;
+    -fx-alignment: center-left;
+    -fx-padding: 9 12;
+    -fx-cursor: hand;
+}
+
+.item-menu:hover {
+    -fx-background-color: rgba(255, 255, 255, 0.08);
+}
+
+.item-menu-ativo {
+    -fx-background-color: rgba(255, 255, 255, 0.15);
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+/* Chatbot */
+.rolagem-chat > .viewport {
+    -fx-background-color: transparent;
+}
+
+.balao-chatbot,
+.balao-paciente {
+    -fx-background-radius: 14;
+    -fx-padding: 10 14;
+    -fx-font-size: 14px;
+}
+
+.balao-chatbot {
+    -fx-background-color: #eaf2f5;
+    -fx-text-fill: -nr-texto;
+}
+
+.balao-paciente {
+    -fx-background-color: -nr-primaria;
+    -fx-text-fill: white;
+}
+
+.balao-erro {
+    -fx-background-color: -nr-erro-fundo;
+    -fx-text-fill: -nr-erro;
+}

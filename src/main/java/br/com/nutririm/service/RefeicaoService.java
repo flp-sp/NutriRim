@@ -1,0 +1,61 @@
+package br.com.nutririm.service;
+
+import br.com.nutririm.dao.RefeicaoDAO;
+import br.com.nutririm.exception.DAOException;
+import br.com.nutririm.exception.ValidacaoException;
+import br.com.nutririm.model.Paciente;
+import br.com.nutririm.model.Refeicao;
+
+import java.time.LocalDateTime;
+import java.time.temporal.ChronoUnit;
+
+/**
+ * Registro das refeições do paciente logado.
+ */
+public class RefeicaoService {
+
+    private static final int TAMANHO_MAXIMO_DESCRICAO = 300;   // coluna descricao
+    private static final double VALOR_MAXIMO = 999999.99;      // colunas NUMERIC(8, 2)
+
+    private final RefeicaoDAO refeicaoDAO;
+
+    public RefeicaoService() {
+        this(new RefeicaoDAO());
+    }
+
+    public RefeicaoService(RefeicaoDAO refeicaoDAO) {
+        this.refeicaoDAO = refeicaoDAO;
+    }
+
+    // o id do paciente vem da sessão, nunca da resposta do modelo
+    public Refeicao registrar(Refeicao refeicao) throws ValidacaoException, DAOException {
+        Paciente paciente = Sessao.getInstancia().getUsuario(Paciente.class);
+
+        String descricao = refeicao.getDescricao() == null ? "" : refeicao.getDescricao().strip();
+        if (descricao.isEmpty()) {
+            throw new ValidacaoException("A refeição precisa de uma descrição.");
+        }
+        if (descricao.length() > TAMANHO_MAXIMO_DESCRICAO) {
+            descricao = descricao.substring(0, TAMANHO_MAXIMO_DESCRICAO);
+        }
+        validarValor(refeicao.getCalorias(), "calorias");
+        validarValor(refeicao.getProteina(), "proteína");
+        validarValor(refeicao.getSodio(), "sódio");
+        validarValor(refeicao.getPotassio(), "potássio");
+        validarValor(refeicao.getFosforo(), "fósforo");
+
+        refeicao.setDescricao(descricao);
+        refeicao.setIdPaciente(paciente.getId());
+        if (refeicao.getDataHora() == null) {
+            refeicao.setDataHora(LocalDateTime.now().truncatedTo(ChronoUnit.SECONDS));
+        }
+        refeicaoDAO.salvar(refeicao);
+        return refeicao;
+    }
+
+    private static void validarValor(double valor, String nome) throws ValidacaoException {
+        if (!Double.isFinite(valor) || valor < 0 || valor > VALOR_MAXIMO) {
+            throw new ValidacaoException("Valor de " + nome + " inválido na resposta.");
+        }
+    }
+}

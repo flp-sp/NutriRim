@@ -7,12 +7,19 @@ import org.mindrot.jbcrypt.BCrypt;
  */
 public class SenhaService {
 
+    // usado quando o usuário não existe, para o login demorar o mesmo tempo de uma senha errada
+    private static final String HASH_FICTICIO = BCrypt.hashpw("usuario-inexistente", BCrypt.gensalt());
+
     public String gerarHash(String senha) {
         return BCrypt.hashpw(senha, BCrypt.gensalt());
     }
 
     public boolean verificar(String senha, String hash) {
-        if (senha == null || hash == null) {
+        if (senha == null) {
+            return false;
+        }
+        if (hash == null) {
+            BCrypt.checkpw(senha, HASH_FICTICIO);
             return false;
         }
         try {

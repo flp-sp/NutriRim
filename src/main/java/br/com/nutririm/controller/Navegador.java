@@ -15,6 +15,7 @@ import java.net.URL;
 public final class Navegador {
 
     private static Scene cena;
+    private static Tela telaAtual;
 
     private Navegador() {
     }
@@ -23,8 +24,14 @@ public final class Navegador {
         cena = cenaPrincipal;
     }
 
+    // tela que está aberta (ou sendo carregada); usada para destacar o item no menu lateral
+    public static Tela getTelaAtual() {
+        return telaAtual;
+    }
+
     // carrega o FXML da tela (usado também para montar a primeira tela)
     public static FXMLLoader carregar(Tela tela) {
+        telaAtual = tela;
         URL arquivo = App.class.getResource("view/" + tela.getArquivo());
         if (arquivo == null) {
             throw new IllegalStateException("Tela não encontrada: " + tela.getArquivo());

@@ -73,8 +73,10 @@ public class AutenticacaoService {
         }
 
         Nutricionista nutricionista = nutricionistaDAO.buscarPorEmail(emailLimpo);
-        // mesma mensagem para e-mail inexistente e senha errada, para não revelar quais e-mails têm conta
-        if (nutricionista == null || !senhaService.verificar(senha, nutricionista.getSenhaHash())) {
+        // mesma mensagem (e mesmo tempo de resposta) para e-mail inexistente e senha errada,
+        // para não revelar quais e-mails têm conta
+        String hash = nutricionista == null ? null : nutricionista.getSenhaHash();
+        if (!senhaService.verificar(senha, hash) || nutricionista == null) {
             throw new ValidacaoException("E-mail ou senha incorretos.");
         }
 
@@ -90,7 +92,8 @@ public class AutenticacaoService {
         }
 
         Paciente paciente = pacienteDAO.buscarPorLogin(loginLimpo);
-        if (paciente == null || !senhaService.verificar(senha, paciente.getSenhaHash())) {
+        String hash = paciente == null ? null : paciente.getSenhaHash();
+        if (!senhaService.verificar(senha, hash) || paciente == null) {
             throw new ValidacaoException("Login ou senha incorretos.");
         }
 

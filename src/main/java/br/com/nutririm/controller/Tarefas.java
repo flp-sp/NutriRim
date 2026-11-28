@@ -1,5 +1,6 @@
 package br.com.nutririm.controller;
 
+import br.com.nutririm.exception.ChatbotException;
 import br.com.nutririm.exception.ConfiguracaoException;
 import br.com.nutririm.exception.DAOException;
 import br.com.nutririm.exception.ValidacaoException;
@@ -34,7 +35,8 @@ final class Tarefas {
 
     // texto que aparece para o usuário em cada tipo de erro
     static String mensagem(Throwable erro) {
-        if (erro instanceof ValidacaoException || erro instanceof ConfiguracaoException) {
+        if (erro instanceof ValidacaoException || erro instanceof ConfiguracaoException
+                || erro instanceof ChatbotException) {
             return erro.getMessage();
         }
         erro.printStackTrace();
