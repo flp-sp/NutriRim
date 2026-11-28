@@ -65,6 +65,11 @@ class ModoRegistroRefeicaoTest {
         Sessao.getInstancia().iniciar(paciente);
     }
 
+    private static ContextoConversa contextoAtual() {
+        Sessao sessao = Sessao.getInstancia();
+        return new ContextoConversa(sessao.getUsuario(Paciente.class), sessao.getHistoricoConversa());
+    }
+
     @AfterEach
     void sair() {
         Sessao.getInstancia().encerrar();
@@ -119,7 +124,7 @@ class ModoRegistroRefeicaoTest {
 
     @Test
     void salvaComOPacienteDaSessaoEMostraResumo() throws Exception {
-        RespostaChatbot resposta = modo.tratarResposta("almocei arroz e frango", JSON_DA_SPEC);
+        RespostaChatbot resposta = modo.tratarResposta(contextoAtual(), "almocei arroz e frango", JSON_DA_SPEC);
 
         Refeicao salva = dao.salvas.get(0);
         assertSame(salva, resposta.refeicao());

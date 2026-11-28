@@ -54,6 +54,11 @@ class ModoDuvidaTest {
         Sessao.getInstancia().iniciar(paciente);
     }
 
+    private static ContextoConversa contextoAtual() {
+        Sessao sessao = Sessao.getInstancia();
+        return new ContextoConversa(sessao.getUsuario(Paciente.class), sessao.getHistoricoConversa());
+    }
+
     @AfterEach
     void sair() {
         Sessao.getInstancia().encerrar();
@@ -61,7 +66,7 @@ class ModoDuvidaTest {
 
     @Test
     void instrucaoLevaDadosDoPacienteEConsumoDeHoje() throws Exception {
-        String instrucao = modo.montarInstrucao(paciente);
+        String instrucao = modo.montarInstrucao(contextoAtual());
 
         assertTrue(instrucao.contains("Estágio da doença renal: G4"));
         assertTrue(instrucao.contains("tratamento: Hemodiálise"));
@@ -74,7 +79,7 @@ class ModoDuvidaTest {
 
     @Test
     void respostaEmTextoEntraNaMemoriaJuntoComAPergunta() {
-        RespostaChatbot resposta = modo.tratarResposta("posso comer banana?", "  Hoje é melhor evitar.  ");
+        RespostaChatbot resposta = modo.tratarResposta(contextoAtual(), "posso comer banana?", "  Hoje é melhor evitar.  ");
 
         assertEquals("Hoje é melhor evitar.", resposta.texto());
         assertNull(resposta.refeicao());
@@ -88,9 +93,9 @@ class ModoDuvidaTest {
 
     @Test
     void conversaAnteriorVaiNaInstrucao() throws Exception {
-        modo.tratarResposta("posso comer banana?", "Hoje é melhor evitar.");
+        modo.tratarResposta(contextoAtual(), "posso comer banana?", "Hoje é melhor evitar.");
 
-        String instrucao = modo.montarInstrucao(paciente);
+        String instrucao = modo.montarInstrucao(contextoAtual());
 
         assertTrue(instrucao.contains("Paciente: posso comer banana?\nAssistente: Hoje é melhor evitar."));
     }
@@ -98,7 +103,7 @@ class ModoDuvidaTest {
     @Test
     void memoriaGuardaSoAsCincoUltimasMensagens() {
         for (int i = 1; i <= 4; i++) {
-            modo.tratarResposta("pergunta " + i, "resposta " + i);
+            modo.tratarResposta(contextoAtual(), "pergunta " + i, "resposta " + i);
         }
 
         List<HistoricoConversa.Mensagem> historico = Sessao.getInstancia().getHistoricoConversa().listar();
@@ -109,8 +114,35 @@ class ModoDuvidaTest {
 
     @Test
     void sairApagaAMemoria() {
-        modo.tratarResposta("pergunta", "resposta");
+        modo.tratarResposta(contextoAtual(), "pergunta", "resposta");
         Sessao.getInstancia().encerrar();
         assertTrue(Sessao.getInstancia().getHistoricoConversa().listar().isEmpty());
+    }
+
+    @Test
+    void respostaAtrasadaFicaNaMemoriaDeQuemPerguntou() {
+        ContextoConversa doAlberto = contextoAtual();
+        Paciente maria = new Paciente(1, "Maria Souza", LocalDate.of(1970, 2, 1), Sexo.F);
+        maria.setId(43);
+        Sessao.getInstancia().iniciar(maria);   // a Maria entrou antes da resposta do Alberto chegar
+
+        modo.tratarResposta(doAlberto, "posso comer banana?", "Hoje é melhor evitar.");
+
+        assertTrue(Sessao.getInstancia().getHistoricoConversa().listar().isEmpty());
+        assertEquals(2, doAlberto.historico().listar().size());
+    }
+
+    @Test
+    void instrucaoUsaAMemoriaCapturadaENaoADoNovoUsuario() throws Exception {
+        ContextoConversa doAlberto = contextoAtual();
+        Paciente maria = new Paciente(1, "Maria Souza", LocalDate.of(1970, 2, 1), Sexo.F);
+        maria.setId(43);
+        Sessao.getInstancia().iniciar(maria);
+        Sessao.getInstancia().getHistoricoConversa().adicionar(true, "pergunta da Maria");
+
+        String instrucao = modo.montarInstrucao(doAlberto);
+
+        assertTrue(instrucao.contains("Nome: Alberto Silva Santos"));
+        assertFalse(instrucao.contains("pergunta da Maria"));
     }
 }

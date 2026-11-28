@@ -166,6 +166,7 @@ package service {
     +iniciar(usuario: Usuario): void
     +encerrar(): void
     +getUsuario(tipo: Class<T>): T
+    +isMesmoUsuario(outro: Usuario): boolean
     +getHistoricoConversa(): HistoricoConversa
   }
 
@@ -194,17 +195,30 @@ package service {
 
   class RefeicaoService {
     +registrar(refeicao: Refeicao): Refeicao
+    +registrar(refeicao: Refeicao, paciente: Paciente): Refeicao
   }
 
   class DashboardService {
-    +carregar(data: LocalDate): ConsumoDoDia
+    +carregar(data: LocalDate): DashboardService.ConsumoDoDia
+  }
+
+  class "DashboardService.ConsumoDoDia" as ConsumoDoDia <<record>> {
+    data: LocalDate
+    nutrientes: List<ConsumoNutriente>
+    resumo: ResumoDia
+    refeicoes: List<Refeicao>
   }
 
   package chatbot {
     interface ModoChatbot <<Strategy>> {
-      +montarInstrucao(paciente: Paciente): String
+      +montarInstrucao(contexto: ContextoConversa): String
       +respostaEmJson(): boolean
-      +tratarResposta(mensagem: String, textoModelo: String): RespostaChatbot
+      +tratarResposta(contexto: ContextoConversa, mensagem: String, textoModelo: String): RespostaChatbot
+    }
+
+    class ContextoConversa <<record>> {
+      paciente: Paciente
+      historico: HistoricoConversa
     }
 
     class ModoRegistroRefeicao
@@ -234,13 +248,6 @@ package service {
   class CredenciaisPaciente <<record>> {
     login: String
     senha: String
-  }
-
-  class ConsumoDoDia <<record>> {
-    data: LocalDate
-    nutrientes: List<ConsumoNutriente>
-    resumo: ResumoDia
-    refeicoes: List<Refeicao>
   }
 }
 
@@ -281,7 +288,11 @@ ChatbotService --> GeminiClient
 ChatbotService ..> ModoChatbot
 ModoRegistroRefeicao --> RefeicaoService
 ModoDuvida --> MetricaDiariaDAO
-ModoDuvida ..> HistoricoConversa
+ModoDuvida ..> ContextoConversa
+ModoRegistroRefeicao ..> ContextoConversa
+ChatbotService ..> ContextoConversa
+ContextoConversa --> Paciente
+ContextoConversa --> HistoricoConversa
 ChatbotService ..> RespostaChatbot
 RespostaChatbot --> Refeicao
 PacienteService ..> CredenciaisPaciente

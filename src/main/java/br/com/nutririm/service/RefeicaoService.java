@@ -30,9 +30,17 @@ public class RefeicaoService {
         this.metricaDAO = metricaDAO;
     }
 
-    // o id do paciente vem da sessão, nunca da resposta do modelo
+    // registra para o paciente logado
     public Refeicao registrar(Refeicao refeicao) throws ValidacaoException, DAOException {
-        Paciente paciente = Sessao.getInstancia().getUsuario(Paciente.class);
+        return registrar(refeicao, Sessao.getInstancia().getUsuario(Paciente.class));
+    }
+
+    // registra para o paciente informado (o chatbot passa o paciente que fez a pergunta);
+    // o id do paciente nunca vem da resposta do modelo
+    public Refeicao registrar(Refeicao refeicao, Paciente paciente) throws ValidacaoException, DAOException {
+        if (paciente == null) {
+            throw new IllegalStateException("Nenhum Paciente informado");
+        }
 
         String descricao = refeicao.getDescricao() == null ? "" : refeicao.getDescricao().strip();
         if (descricao.isEmpty()) {

@@ -72,6 +72,18 @@ class RefeicaoServiceTest {
     }
 
     @Test
+    void registraParaOPacienteInformadoMesmoComOutroLogado() throws Exception {
+        Paciente quemPerguntou = new Paciente(1, "Maria Souza", LocalDate.of(1970, 2, 1), Sexo.F);
+        quemPerguntou.setId(7);
+        // na sessão está o paciente 42 (Alberto)
+
+        servico.registrar(new Refeicao("Arroz", 100, 5, 10, 10, 10), quemPerguntou);
+
+        assertEquals(7, dao.salvas.get(0).getIdPaciente());
+        assertEquals(List.of("7@" + dao.salvas.get(0).getDataHora().toLocalDate()), metricaDAO.recalculos);
+    }
+
+    @Test
     void recalculaAMetricaDoDiaDaRefeicao() throws Exception {
         Refeicao refeicao = new Refeicao("Jantar", 300, 10, 200, 300, 100);
         refeicao.setDataHora(LocalDateTime.of(2026, 11, 27, 20, 30));

@@ -42,8 +42,8 @@ class ChatbotServiceTest {
     // estratégia simples, só para ver se o service repassa tudo certo
     private static class ModoEco implements ModoChatbot {
         @Override
-        public String montarInstrucao(Paciente paciente) {
-            return "instrução para " + paciente.getNome();
+        public String montarInstrucao(ContextoConversa contexto) {
+            return "instrução para " + contexto.paciente().getNome();
         }
 
         @Override
@@ -52,7 +52,7 @@ class ChatbotServiceTest {
         }
 
         @Override
-        public RespostaChatbot tratarResposta(String mensagemPaciente, String textoModelo) {
+        public RespostaChatbot tratarResposta(ContextoConversa contexto, String mensagemPaciente, String textoModelo) {
             return new RespostaChatbot("eco: " + textoModelo, null);
         }
     }

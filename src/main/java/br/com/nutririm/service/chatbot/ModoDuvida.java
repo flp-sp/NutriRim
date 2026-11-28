@@ -4,7 +4,6 @@ import br.com.nutririm.dao.MetricaDiariaDAO;
 import br.com.nutririm.exception.DAOException;
 import br.com.nutririm.model.ConsumoNutriente;
 import br.com.nutririm.model.Paciente;
-import br.com.nutririm.service.Sessao;
 
 import java.text.NumberFormat;
 import java.time.LocalDate;
@@ -43,13 +42,14 @@ public class ModoDuvida implements ModoChatbot {
     }
 
     @Override
-    public String montarInstrucao(Paciente paciente) throws DAOException {
+    public String montarInstrucao(ContextoConversa contexto) throws DAOException {
+        Paciente paciente = contexto.paciente();
         LocalDate hoje = LocalDate.now();
         metricaDAO.recalcularDoDia(paciente.getId(), hoje);
         List<ConsumoNutriente> consumo = metricaDAO.compararComPrescricao(paciente.getId(), hoje);
 
         return REGRAS + "\n" + dadosDoPaciente(paciente) + "\n" + consumoDeHoje(consumo)
-                + "\n" + conversaAnterior(Sessao.getInstancia().getHistoricoConversa().listar());
+                + "\n" + conversaAnterior(contexto.historico().listar());
     }
 
     @Override
@@ -57,11 +57,11 @@ public class ModoDuvida implements ModoChatbot {
         return false;
     }
 
-    // guarda a pergunta e a resposta na memória da sessão e mostra a resposta como veio
+    // guarda a pergunta e a resposta na memória de quem perguntou e mostra a resposta como veio
     @Override
-    public RespostaChatbot tratarResposta(String mensagemPaciente, String textoModelo) {
+    public RespostaChatbot tratarResposta(ContextoConversa contexto, String mensagemPaciente, String textoModelo) {
         String resposta = textoModelo.strip();
-        HistoricoConversa historico = Sessao.getInstancia().getHistoricoConversa();
+        HistoricoConversa historico = contexto.historico();
         historico.adicionar(true, mensagemPaciente);
         historico.adicionar(false, resposta);
         return new RespostaChatbot(resposta, null);

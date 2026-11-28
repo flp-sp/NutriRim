@@ -3,7 +3,6 @@ package br.com.nutririm.service.chatbot;
 import br.com.nutririm.exception.ChatbotException;
 import br.com.nutririm.exception.DAOException;
 import br.com.nutririm.exception.ValidacaoException;
-import br.com.nutririm.model.Paciente;
 import br.com.nutririm.model.Refeicao;
 import br.com.nutririm.service.RefeicaoService;
 import com.google.gson.JsonElement;
@@ -45,7 +44,7 @@ public class ModoRegistroRefeicao implements ModoChatbot {
     }
 
     @Override
-    public String montarInstrucao(Paciente paciente) {
+    public String montarInstrucao(ContextoConversa contexto) {
         return INSTRUCAO;
     }
 
@@ -55,9 +54,9 @@ public class ModoRegistroRefeicao implements ModoChatbot {
     }
 
     @Override
-    public RespostaChatbot tratarResposta(String mensagemPaciente, String textoModelo)
+    public RespostaChatbot tratarResposta(ContextoConversa contexto, String mensagemPaciente, String textoModelo)
             throws ChatbotException, ValidacaoException, DAOException {
-        Refeicao refeicao = refeicaoService.registrar(interpretar(textoModelo));
+        Refeicao refeicao = refeicaoService.registrar(interpretar(textoModelo), contexto.paciente());
         return new RespostaChatbot(resumo(refeicao), refeicao);
     }
 

@@ -3,7 +3,6 @@ package br.com.nutririm.service.chatbot;
 import br.com.nutririm.exception.ChatbotException;
 import br.com.nutririm.exception.DAOException;
 import br.com.nutririm.exception.ValidacaoException;
-import br.com.nutririm.model.Paciente;
 
 /**
  * Modo de conversa do chatbot (padrão Strategy). Cada modo decide o que pedir ao Gemini
@@ -12,12 +11,12 @@ import br.com.nutririm.model.Paciente;
 public interface ModoChatbot {
 
     // instrução de sistema enviada ao Gemini
-    String montarInstrucao(Paciente paciente) throws DAOException;
+    String montarInstrucao(ContextoConversa contexto) throws DAOException;
 
     // true quando a resposta do Gemini precisa vir em JSON
     boolean respostaEmJson();
 
     // trata o texto devolvido pelo Gemini e monta o que será mostrado no chat
-    RespostaChatbot tratarResposta(String mensagemPaciente, String textoModelo)
+    RespostaChatbot tratarResposta(ContextoConversa contexto, String mensagemPaciente, String textoModelo)
             throws ChatbotException, ValidacaoException, DAOException;
 }
