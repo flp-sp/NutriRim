@@ -36,6 +36,6 @@ public class ChatbotService {
         }
 
         String resposta = cliente.gerar(modo.montarInstrucao(paciente), texto, modo.respostaEmJson());
-        return modo.tratarResposta(resposta);
+        return modo.tratarResposta(texto, resposta);
     }
 }

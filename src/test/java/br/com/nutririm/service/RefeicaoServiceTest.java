@@ -2,6 +2,7 @@ package br.com.nutririm.service;
 
 import br.com.nutririm.dao.MetricaDiariaDAO;
 import br.com.nutririm.dao.RefeicaoDAO;
+import br.com.nutririm.exception.DAOException;
 import br.com.nutririm.exception.ValidacaoException;
 import br.com.nutririm.model.MetricaDiaria;
 import br.com.nutririm.model.Paciente;
@@ -78,6 +79,21 @@ class RefeicaoServiceTest {
         servico.registrar(refeicao);
 
         assertEquals(List.of("42@2026-11-27"), metricaDAO.recalculos);
+    }
+
+    @Test
+    void falhaNoRecalculoNaoImpedeORegistro() throws Exception {
+        MetricaDiariaDAO metricaComErro = new MetricaDiariaDAO() {
+            @Override
+            public MetricaDiaria recalcularDoDia(int idPaciente, LocalDate data) throws DAOException {
+                throw new DAOException("banco fora do ar");
+            }
+        };
+        RefeicaoService servicoComErro = new RefeicaoService(dao, metricaComErro);
+
+        servicoComErro.registrar(new Refeicao("Arroz", 100, 5, 10, 10, 10));
+
+        assertEquals(1, dao.salvas.size());
     }
 
     @Test

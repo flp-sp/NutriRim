@@ -119,7 +119,7 @@ class ModoRegistroRefeicaoTest {
 
     @Test
     void salvaComOPacienteDaSessaoEMostraResumo() throws Exception {
-        RespostaChatbot resposta = modo.tratarResposta(JSON_DA_SPEC);
+        RespostaChatbot resposta = modo.tratarResposta("almocei arroz e frango", JSON_DA_SPEC);
 
         Refeicao salva = dao.salvas.get(0);
         assertSame(salva, resposta.refeicao());

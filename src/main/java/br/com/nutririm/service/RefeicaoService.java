@@ -54,7 +54,13 @@ public class RefeicaoService {
         }
         refeicaoDAO.salvar(refeicao);
         // a métrica do dia é a soma das refeições; recalcular aqui mantém o dashboard em dia
-        metricaDAO.recalcularDoDia(paciente.getId(), refeicao.getDataHora().toLocalDate());
+        try {
+            metricaDAO.recalcularDoDia(paciente.getId(), refeicao.getDataHora().toLocalDate());
+        } catch (DAOException e) {
+            // a refeição já foi salva; avisar erro aqui faria o paciente registrar de novo.
+            // A métrica é recalculada outra vez quando o dashboard é aberto.
+            System.err.println("Refeição salva, mas a métrica do dia não foi recalculada: " + e.getMessage());
+        }
         return refeicao;
     }
 

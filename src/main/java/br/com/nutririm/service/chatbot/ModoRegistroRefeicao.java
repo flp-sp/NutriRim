@@ -55,7 +55,7 @@ public class ModoRegistroRefeicao implements ModoChatbot {
     }
 
     @Override
-    public RespostaChatbot tratarResposta(String textoModelo)
+    public RespostaChatbot tratarResposta(String mensagemPaciente, String textoModelo)
             throws ChatbotException, ValidacaoException, DAOException {
         Refeicao refeicao = refeicaoService.registrar(interpretar(textoModelo));
         return new RespostaChatbot(resumo(refeicao), refeicao);

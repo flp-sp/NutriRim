@@ -1,89 +1,268 @@
 @startuml
 title NutriRim - Diagrama de classes
 
-class Nutricionista {
-  -id_nutricionista: int
-  -nome: String
-  -email: String
-  -senha_hash: String
-  +cadastrarPaciente(): void
+skinparam classAttributeIconSize 0
+hide empty members
+
+package model {
+  abstract class Usuario {
+    -id: int
+    -nome: String
+    -senhaHash: String
+    +{abstract} getIdentificadorLogin(): String
+    +{abstract} getDescricaoPapel(): String
+  }
+
+  class Nutricionista {
+    -email: String
+    +getIdentificadorLogin(): String
+    +getDescricaoPapel(): String
+  }
+
+  class Paciente {
+    -idNutricionista: int
+    -login: String
+    -dataNascimento: LocalDate
+    -sexo: Sexo
+    -estagioDoenca: EstagioDoenca
+    -modalidadeTratamento: ModalidadeTratamento
+    -outrasDoencas: String
+    -alergiaIntolerancia: String
+    -preferenciasAlimentares: String
+    -medicamentos: String
+    -pesoKg: double
+    -alturaCm: double
+    -dataMedicao: LocalDate
+    -potassio: double
+    -fosforo: double
+    -tfge: double
+    -dataExame: LocalDate
+    -limiteProteina: double
+    -limiteSodio: double
+    -limitePotassio: double
+    -limiteFosforo: double
+    -limiteLiquidos: Double
+    -dataInicioPrescricao: LocalDate
+    +calcularIdade(): int
+    +calcularIdade(referencia: LocalDate): int
+    +calcularImc(): double
+    +temRestricaoHidrica(): boolean
+  }
+
+  class Refeicao {
+    -id: int
+    -idPaciente: int
+    -descricao: String
+    -calorias: double
+    -proteina: double
+    -sodio: double
+    -potassio: double
+    -fosforo: double
+    -dataHora: LocalDateTime
+  }
+
+  class MetricaDiaria {
+    -id: int
+    -idPaciente: int
+    -data: LocalDate
+    -totalProteina: double
+    -totalSodio: double
+    -totalPotassio: double
+    -totalFosforo: double
+    +adicionar(refeicao: Refeicao): void
+  }
+
+  enum Sexo {
+    M
+    F
+  }
+
+  enum EstagioDoenca {
+    G1
+    G2
+    G3A
+    G3B
+    G4
+    G5
+    +fromCodigo(codigo: String): EstagioDoenca
+  }
+
+  enum ModalidadeTratamento {
+    CONSERVADOR
+    HEMODIALISE
+    DIALISE_PERITONEAL
+    POS_TRANSPLANTE
+  }
+
+  class ConsumoNutriente <<record>> {
+    nutriente: String
+    unidade: String
+    consumido: double
+    limite: double
+    +percentual(): double
+    +restante(): double
+  }
+
+  class ResumoDia <<record>> {
+    quantidadeRefeicoes: int
+    totalCalorias: double
+  }
 }
 
-class Paciente {
-  -id_paciente: int
-  -id_nutricionista: int
-  -login: String
-  -nome_completo: String
-  -data_nascimento: LocalDate
-  -sexo: String
-  -senha_hash: String
-  -estagio_doenca: String
-  -modalidade_tratamento: String
-  -outras_doencas: String
-  -alergia_intolerancia: String
-  -preferencias_alimentares: String
-  -medicamentos: String
-  -peso_kg: double
-  -altura_cm: double
-  -data_medicao: LocalDate
-  -potassio: double
-  -fosforo: double
-  -tfge: double
-  -data_exame: LocalDate
-  -limite_proteina: double
-  -limite_sodio: double
-  -limite_potassio: double
-  -limite_fosforo: double
-  -limite_liquidos: double
-  -data_inicio_prescricao: LocalDate
-  +calcularImc(): double
+package dao {
+  interface "DAO<T>" as DAO {
+    +salvar(t: T): void
+    +buscarPorId(id: int): T
+    +listar(): List<T>
+    +atualizar(t: T): void
+    +excluir(id: int): void
+  }
+
+  abstract class "DAOBase<T>" as DAOBase {
+    #conexao(): Connection
+    #{abstract} mapear(rs: ResultSet): T
+  }
+
+  class NutricionistaDAO {
+    +buscarPorEmail(email: String): Nutricionista
+  }
+
+  class PacienteDAO {
+    +listarPorNutricionista(id: int): List<Paciente>
+    +buscarPorLogin(login: String): Paciente
+    +buscarLoginsComBase(base: String): Set<String>
+  }
+
+  class RefeicaoDAO {
+    +listarPorPacienteEData(id: int, data: LocalDate): List<Refeicao>
+    +resumirDia(id: int, data: LocalDate): ResumoDia
+  }
+
+  class MetricaDiariaDAO {
+    +recalcularDoDia(id: int, data: LocalDate): MetricaDiaria
+    +compararComPrescricao(id: int, data: LocalDate): List<ConsumoNutriente>
+    +buscarPorPacienteEData(id: int, data: LocalDate): MetricaDiaria
+  }
 }
 
-class Refeicao {
-  -id_refeicao: int
-  -id_paciente: int
-  -descricao: String
-  -calorias: double
-  -proteina: double
-  -sodio: double
-  -potassio: double
-  -fosforo: double
-  -data_hora: LocalDateTime
+package config {
+  class ConexaoBD <<Singleton>> {
+    -{static} instancia: ConexaoBD
+    +{static} getInstancia(): ConexaoBD
+    +getConexao(): Connection
+    +{static} encerrar(): void
+  }
+
+  class Ambiente {
+    +{static} obter(chave: String): String
+    +{static} obter(chave: String, padrao: String): String
+  }
 }
 
-class MetricaDiaria {
-  -id_metrica: int
-  -id_paciente: int
-  -data: LocalDate
-  -total_proteina: double
-  -total_sodio: double
-  -total_potassio: double
-  -total_fosforo: double
+package service {
+  class Sessao <<Singleton>> {
+    -usuario: Usuario
+    +{static} getInstancia(): Sessao
+    +iniciar(usuario: Usuario): void
+    +encerrar(): void
+    +getUsuario(tipo: Class<T>): T
+    +getHistoricoConversa(): HistoricoConversa
+  }
+
+  class SenhaService {
+    +gerarHash(senha: String): String
+    +verificar(senha: String, hash: String): boolean
+  }
+
+  class AutenticacaoService {
+    +cadastrarNutricionista(nome, email, senha): Nutricionista
+    +entrarNutricionista(email, senha): Nutricionista
+    +entrarPaciente(login, senha): Paciente
+    +sair(): void
+  }
+
+  class GeradorCredenciais {
+    +gerarLoginBase(nomeCompleto: String): String
+    +escolherLogin(base: String, existentes: Set<String>): String
+    +gerarSenha(): String
+  }
+
+  class PacienteService {
+    +listarDoNutricionistaLogado(): List<Paciente>
+    +cadastrar(paciente: Paciente): CredenciaisPaciente
+  }
+
+  class RefeicaoService {
+    +registrar(refeicao: Refeicao): Refeicao
+  }
+
+  class DashboardService {
+    +carregar(data: LocalDate): ConsumoDoDia
+  }
+
+  package chatbot {
+    interface ModoChatbot <<Strategy>> {
+      +montarInstrucao(paciente: Paciente): String
+      +respostaEmJson(): boolean
+      +tratarResposta(mensagem: String, textoModelo: String): RespostaChatbot
+    }
+
+    class ModoRegistroRefeicao
+    class ModoDuvida
+
+    class ChatbotService {
+      +enviar(mensagem: String, modo: ModoChatbot): RespostaChatbot
+    }
+
+    class GeminiClient {
+      +gerar(instrucao: String, mensagem: String, json: boolean): String
+    }
+
+    class HistoricoConversa {
+      -mensagens: Deque<Mensagem>
+      +adicionar(doPaciente: boolean, texto: String): void
+      +listar(): List<Mensagem>
+      +limpar(): void
+    }
+  }
 }
 
-interface "DAO<T>" as DAO {
-  +salvar(t: T): void
-  +buscarPorId(id: int): T
-  +listar(): List<T>
-  +atualizar(t: T): void
-  +excluir(id: int): void
-}
-
-class NutricionistaDAO
-class PacienteDAO
-class RefeicaoDAO
-class MetricaDiariaDAO
-
+Usuario <|-- Nutricionista
+Usuario <|-- Paciente
 Nutricionista "1" --> "0..*" Paciente
 Paciente "1" --> "0..*" Refeicao
 Paciente "1" --> "0..*" MetricaDiaria
+Paciente --> Sexo
+Paciente --> EstagioDoenca
+Paciente --> ModalidadeTratamento
 
-DAO <|.. NutricionistaDAO
-DAO <|.. PacienteDAO
-DAO <|.. RefeicaoDAO
-DAO <|.. MetricaDiariaDAO
-NutricionistaDAO ..> Nutricionista
-PacienteDAO ..> Paciente
-RefeicaoDAO ..> Refeicao
-MetricaDiariaDAO ..> MetricaDiaria
+DAO <|.. DAOBase
+DAOBase <|-- NutricionistaDAO
+DAOBase <|-- PacienteDAO
+DAOBase <|-- RefeicaoDAO
+DAOBase <|-- MetricaDiariaDAO
+DAOBase ..> ConexaoBD
+ConexaoBD ..> Ambiente
+
+AutenticacaoService --> NutricionistaDAO
+AutenticacaoService --> PacienteDAO
+AutenticacaoService --> SenhaService
+AutenticacaoService ..> Sessao
+PacienteService --> PacienteDAO
+PacienteService --> GeradorCredenciais
+PacienteService --> SenhaService
+RefeicaoService --> RefeicaoDAO
+RefeicaoService --> MetricaDiariaDAO
+DashboardService --> MetricaDiariaDAO
+DashboardService --> RefeicaoDAO
+Sessao --> Usuario
+Sessao --> HistoricoConversa
+
+ModoChatbot <|.. ModoRegistroRefeicao
+ModoChatbot <|.. ModoDuvida
+ChatbotService --> GeminiClient
+ChatbotService ..> ModoChatbot
+ModoRegistroRefeicao --> RefeicaoService
+ModoDuvida --> MetricaDiariaDAO
+ModoDuvida ..> HistoricoConversa
 @enduml

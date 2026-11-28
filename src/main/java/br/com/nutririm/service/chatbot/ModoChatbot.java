@@ -12,11 +12,12 @@ import br.com.nutririm.model.Paciente;
 public interface ModoChatbot {
 
     // instrução de sistema enviada ao Gemini
-    String montarInstrucao(Paciente paciente);
+    String montarInstrucao(Paciente paciente) throws DAOException;
 
     // true quando a resposta do Gemini precisa vir em JSON
     boolean respostaEmJson();
 
     // trata o texto devolvido pelo Gemini e monta o que será mostrado no chat
-    RespostaChatbot tratarResposta(String textoModelo) throws ChatbotException, ValidacaoException, DAOException;
+    RespostaChatbot tratarResposta(String mensagemPaciente, String textoModelo)
+            throws ChatbotException, ValidacaoException, DAOException;
 }

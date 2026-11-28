@@ -5,6 +5,8 @@
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.ToggleButton?>
+<?import javafx.scene.control.ToggleGroup?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
@@ -25,9 +27,19 @@
 
             <VBox spacing="4">
                 <Label styleClass="titulo" text="Chatbot"/>
-                <Label styleClass="subtitulo" wrapText="true"
-                       text="Descreva o que você comeu. Os nutrientes são estimados e a refeição é registrada."/>
+                <Label fx:id="subtitulo" styleClass="subtitulo" wrapText="true"/>
             </VBox>
+
+            <!-- Modo da conversa -->
+            <fx:define>
+                <ToggleGroup fx:id="grupoModo"/>
+            </fx:define>
+            <HBox spacing="12">
+                <ToggleButton fx:id="opcaoRegistro" styleClass="opcao-perfil,opcao-modo" text="Registrar refeição"
+                              toggleGroup="$grupoModo" selected="true" minWidth="-Infinity"/>
+                <ToggleButton fx:id="opcaoDuvida" styleClass="opcao-perfil,opcao-modo" text="Tirar dúvida"
+                              toggleGroup="$grupoModo" minWidth="-Infinity"/>
+            </HBox>
 
             <!-- Conversa -->
             <ScrollPane fx:id="rolagemMensagens" styleClass="cartao,rolagem-chat" fitToWidth="true"
@@ -42,8 +54,7 @@
             <!-- Campo de mensagem -->
             <HBox spacing="12" alignment="BOTTOM_RIGHT">
                 <TextArea fx:id="campoMensagem" styleClass="campo" prefRowCount="2" wrapText="true"
-                          HBox.hgrow="ALWAYS"
-                          promptText="Ex.: almocei arroz, feijão, um filé de frango grelhado e salada de alface"/>
+                          HBox.hgrow="ALWAYS"/>
                 <Button fx:id="botaoEnviar" styleClass="botao-primario,botao-compacto" text="Enviar"
                         onAction="#enviar"/>
             </HBox>

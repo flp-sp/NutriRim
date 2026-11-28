@@ -359,3 +359,9 @@
     -fx-background-color: #e3eef2;
     -fx-background-radius: 5;
 }
+
+/* Escolha do modo no chatbot */
+.opcao-modo {
+    -fx-font-size: 13px;
+    -fx-padding: 8 14;
+}

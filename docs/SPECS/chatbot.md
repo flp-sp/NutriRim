@@ -1,7 +1,7 @@
 # Especificação
 - Nome: Chatbot para dúvidas e registro de alimento
 - Descrição: Esta especificação trata do chatbot de IA para dúvidas sobre a rotina alimentar e do registro da alimentação
-- Status: em andamento (registro de refeição implementado; tirar dúvidas pendente)
+- Status: implementada
 - Requisitos relacionados: `RF04`, `RF05`, `RF06`, `RF07` e `RNF02`
 
 ## Como funciona

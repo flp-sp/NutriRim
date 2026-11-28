@@ -45,7 +45,7 @@ class ChatbotServiceTest {
         }
 
         @Override
-        public RespostaChatbot tratarResposta(String textoModelo) {
+        public RespostaChatbot tratarResposta(String mensagemPaciente, String textoModelo) {
             return new RespostaChatbot("eco: " + textoModelo, null);
         }
     }

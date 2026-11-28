@@ -1,0 +1,26 @@
+@startuml
+title NutriRim - Diagrama de componentes
+
+package "Aplicativo NutriRim (JavaFX)" {
+  component "View\n(FXML + CSS)" as View
+  component "Controller\n(controllers, Navegador, Tarefas)" as Controller
+  component "Service\n(autenticação, pacientes, refeições,\ndashboard, chatbot)" as Service
+  component "DAO\n(JDBC + SQL)" as DAO
+  component "Model\n(classes de domínio)" as Model
+  component "Config\n(Ambiente, ConexaoBD)" as Config
+}
+
+file ".env" as Env
+database "PostgreSQL\n(Neon)" as Banco
+cloud "API do Gemini" as Gemini
+
+View --> Controller : eventos da tela
+Controller --> Service : chama as regras
+Service --> DAO : grava e consulta
+Service --> Model
+DAO --> Model
+DAO --> Config : conexão
+Config --> Env : lê chaves e dados do banco
+Config --> Banco : JDBC
+Service --> Gemini : HTTP (GeminiClient)
+@enduml
