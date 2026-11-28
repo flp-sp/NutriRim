@@ -27,6 +27,7 @@ public class BarraLateralController {
 
     private static final List<ItemMenu> MENU_PACIENTE = List.of(
             new ItemMenu("Meus dados", Tela.PAINEL_PACIENTE, Set.of(Tela.PAINEL_PACIENTE)),
+            new ItemMenu("Consumo do dia", Tela.DASHBOARD, Set.of(Tela.DASHBOARD)),
             new ItemMenu("Chatbot", Tela.CHATBOT, Set.of(Tela.CHATBOT)));
 
     @FXML

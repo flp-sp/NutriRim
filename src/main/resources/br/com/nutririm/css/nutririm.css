@@ -333,3 +333,29 @@
     -fx-background-color: -nr-erro-fundo;
     -fx-text-fill: -nr-erro;
 }
+
+/* Dashboard */
+.barra-consumo {
+    -fx-accent: -nr-primaria;
+    -fx-pref-height: 10px;
+}
+
+.refeicao-linha {
+    -fx-padding: 12 0;
+    -fx-border-color: -nr-borda transparent transparent transparent;
+}
+
+.refeicao-hora {
+    -fx-text-fill: -nr-primaria;
+    -fx-font-weight: bold;
+}
+
+.barra-consumo > .bar {
+    -fx-background-color: -nr-primaria;
+    -fx-background-radius: 5;
+}
+
+.barra-consumo > .track {
+    -fx-background-color: #e3eef2;
+    -fx-background-radius: 5;
+}

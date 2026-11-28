@@ -1,7 +1,9 @@
 package br.com.nutririm.service;
 
+import br.com.nutririm.dao.MetricaDiariaDAO;
 import br.com.nutririm.dao.RefeicaoDAO;
 import br.com.nutririm.exception.ValidacaoException;
+import br.com.nutririm.model.MetricaDiaria;
 import br.com.nutririm.model.Paciente;
 import br.com.nutririm.model.Refeicao;
 import br.com.nutririm.model.Sexo;
@@ -10,6 +12,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -29,8 +32,20 @@ class RefeicaoServiceTest {
         }
     }
 
+    // guarda para qual paciente e dia a métrica foi recalculada
+    private static class MetricaDiariaDAOMemoria extends MetricaDiariaDAO {
+        private final List<String> recalculos = new ArrayList<>();
+
+        @Override
+        public MetricaDiaria recalcularDoDia(int idPaciente, LocalDate data) {
+            recalculos.add(idPaciente + "@" + data);
+            return new MetricaDiaria(idPaciente, data);
+        }
+    }
+
     private final RefeicaoDAOMemoria dao = new RefeicaoDAOMemoria();
-    private final RefeicaoService servico = new RefeicaoService(dao);
+    private final MetricaDiariaDAOMemoria metricaDAO = new MetricaDiariaDAOMemoria();
+    private final RefeicaoService servico = new RefeicaoService(dao, metricaDAO);
 
     @BeforeEach
     void entrarComoPaciente() {
@@ -56,6 +71,16 @@ class RefeicaoServiceTest {
     }
 
     @Test
+    void recalculaAMetricaDoDiaDaRefeicao() throws Exception {
+        Refeicao refeicao = new Refeicao("Jantar", 300, 10, 200, 300, 100);
+        refeicao.setDataHora(LocalDateTime.of(2026, 11, 27, 20, 30));
+
+        servico.registrar(refeicao);
+
+        assertEquals(List.of("42@2026-11-27"), metricaDAO.recalculos);
+    }
+
+    @Test
     void descricaoLongaEhCortadaNoTamanhoDaColuna() throws Exception {
         servico.registrar(new Refeicao("x".repeat(350), 1, 1, 1, 1, 1));
         assertEquals(300, dao.salvas.get(0).getDescricao().length());
@@ -65,6 +90,7 @@ class RefeicaoServiceTest {
     void recusaValorNegativo() {
         assertThrows(ValidacaoException.class, () -> servico.registrar(new Refeicao("Arroz", 100, -1, 1, 1, 1)));
         assertTrue(dao.salvas.isEmpty());
+        assertTrue(metricaDAO.recalculos.isEmpty());
     }
 
     @Test

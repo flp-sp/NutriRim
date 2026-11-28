@@ -84,7 +84,13 @@ public class ModoRegistroRefeicao implements ModoChatbot {
         }
 
         JsonElement campoDescricao = json.get("descricao");
-        String descricao = campoDescricao == null || campoDescricao.isJsonNull() ? "" : campoDescricao.getAsString().strip();
+        String descricao = "";
+        if (campoDescricao != null && !campoDescricao.isJsonNull()) {
+            if (!campoDescricao.isJsonPrimitive() || !campoDescricao.getAsJsonPrimitive().isString()) {
+                throw formatoInesperado(null);
+            }
+            descricao = campoDescricao.getAsString().strip();
+        }
         boolean tudoZerado = true;
         for (double valor : valores) {
             tudoZerado &= valor == 0;

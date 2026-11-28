@@ -1,7 +1,7 @@
 # Especificação
 - Nome: Limites e prescrição nutricional
 - Descrição: Esta especificação trata dos limites diários definidos pelo nutricionista e usados nas regras do sistema
-- Status: em andamento (preenchimento no cadastro feito; comparação no dashboard pendente)
+- Status: implementada (regras de cálculo e alertas a definir)
 - Requisitos relacionados: `RF03` e `RF08`
 
 A prescrição fica junto dos dados do paciente e é preenchida no cadastro. Existe uma prescrição vigente por paciente.

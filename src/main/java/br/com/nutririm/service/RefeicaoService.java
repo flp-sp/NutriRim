@@ -1,5 +1,6 @@
 package br.com.nutririm.service;
 
+import br.com.nutririm.dao.MetricaDiariaDAO;
 import br.com.nutririm.dao.RefeicaoDAO;
 import br.com.nutririm.exception.DAOException;
 import br.com.nutririm.exception.ValidacaoException;
@@ -18,13 +19,15 @@ public class RefeicaoService {
     private static final double VALOR_MAXIMO = 999999.99;      // colunas NUMERIC(8, 2)
 
     private final RefeicaoDAO refeicaoDAO;
+    private final MetricaDiariaDAO metricaDAO;
 
     public RefeicaoService() {
-        this(new RefeicaoDAO());
+        this(new RefeicaoDAO(), new MetricaDiariaDAO());
     }
 
-    public RefeicaoService(RefeicaoDAO refeicaoDAO) {
+    public RefeicaoService(RefeicaoDAO refeicaoDAO, MetricaDiariaDAO metricaDAO) {
         this.refeicaoDAO = refeicaoDAO;
+        this.metricaDAO = metricaDAO;
     }
 
     // o id do paciente vem da sessão, nunca da resposta do modelo
@@ -50,6 +53,8 @@ public class RefeicaoService {
             refeicao.setDataHora(LocalDateTime.now().truncatedTo(ChronoUnit.SECONDS));
         }
         refeicaoDAO.salvar(refeicao);
+        // a métrica do dia é a soma das refeições; recalcular aqui mantém o dashboard em dia
+        metricaDAO.recalcularDoDia(paciente.getId(), refeicao.getDataHora().toLocalDate());
         return refeicao;
     }
 

@@ -14,6 +14,7 @@ Sistema de acompanhamento de pacientes renais: nutricionistas gerenciam paciente
 - Modelo de dados: `docs/MODELAGEM/DATABASE.md`
 - Casos de uso: `docs/diagramas/caso-de-uso.puml`
 - Classes: `docs/diagramas/classes.puml`
+- Consultas complexas (JOIN, GROUP BY, SUM, COUNT): `scripts/sql/Consultas.sql`
 
 ## Modelo Entidade-Relacionamento
 [PREENCHER: modelos ER conceitual e lógico. A base está em `docs/MODELAGEM/DATABASE.md`]

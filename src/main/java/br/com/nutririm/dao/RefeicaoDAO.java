@@ -2,10 +2,12 @@ package br.com.nutririm.dao;
 
 import br.com.nutririm.exception.DAOException;
 import br.com.nutririm.model.Refeicao;
+import br.com.nutririm.model.ResumoDia;
 
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
@@ -60,6 +62,44 @@ public class RefeicaoDAO extends DAOBase<Refeicao> {
             return lista;
         } catch (SQLException e) {
             throw new DAOException("Erro ao listar as refeições", e);
+        }
+    }
+
+    // refeições do paciente em um dia, da mais antiga para a mais recente
+    public List<Refeicao> listarPorPacienteEData(int idPaciente, LocalDate data) throws DAOException {
+        String sql = "SELECT " + COLUNAS + " FROM refeicao "
+                + "WHERE id_paciente = ? AND data_hora >= ? AND data_hora < ? ORDER BY data_hora";
+        List<Refeicao> lista = new ArrayList<>();
+        try (PreparedStatement ps = conexao().prepareStatement(sql)) {
+            ps.setInt(1, idPaciente);
+            ps.setObject(2, data.atStartOfDay());
+            ps.setObject(3, data.plusDays(1).atStartOfDay());
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    lista.add(mapear(rs));
+                }
+            }
+            return lista;
+        } catch (SQLException e) {
+            throw new DAOException("Erro ao listar as refeições do dia", e);
+        }
+    }
+
+    // quantidade de refeições e calorias do dia
+    public ResumoDia resumirDia(int idPaciente, LocalDate data) throws DAOException {
+        String sql = "SELECT CAST(data_hora AS DATE) AS dia, COUNT(id_refeicao) AS quantidade, "
+                + "SUM(calorias) AS calorias FROM refeicao "
+                + "WHERE id_paciente = ? AND data_hora >= ? AND data_hora < ? "
+                + "GROUP BY CAST(data_hora AS DATE)";
+        try (PreparedStatement ps = conexao().prepareStatement(sql)) {
+            ps.setInt(1, idPaciente);
+            ps.setObject(2, data.atStartOfDay());
+            ps.setObject(3, data.plusDays(1).atStartOfDay());
+            try (ResultSet rs = ps.executeQuery()) {
+                return rs.next() ? new ResumoDia(rs.getInt("quantidade"), rs.getDouble("calorias")) : ResumoDia.vazio();
+            }
+        } catch (SQLException e) {
+            throw new DAOException("Erro ao resumir as refeições do dia", e);
         }
     }
 

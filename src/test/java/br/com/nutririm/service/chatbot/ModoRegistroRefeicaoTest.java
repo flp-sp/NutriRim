@@ -1,7 +1,9 @@
 package br.com.nutririm.service.chatbot;
 
+import br.com.nutririm.dao.MetricaDiariaDAO;
 import br.com.nutririm.dao.RefeicaoDAO;
 import br.com.nutririm.exception.ChatbotException;
+import br.com.nutririm.model.MetricaDiaria;
 import br.com.nutririm.model.Paciente;
 import br.com.nutririm.model.Refeicao;
 import br.com.nutririm.model.Sexo;
@@ -44,8 +46,17 @@ class ModoRegistroRefeicaoTest {
               "fosforo": 340.0
             }""";
 
+    // não faz nada: a soma da métrica é testada no RefeicaoServiceTest
+    private static class MetricaDiariaDAOMemoria extends MetricaDiariaDAO {
+        @Override
+        public MetricaDiaria recalcularDoDia(int idPaciente, LocalDate data) {
+            return new MetricaDiaria(idPaciente, data);
+        }
+    }
+
     private final RefeicaoDAOMemoria dao = new RefeicaoDAOMemoria();
-    private final ModoRegistroRefeicao modo = new ModoRegistroRefeicao(new RefeicaoService(dao));
+    private final ModoRegistroRefeicao modo =
+            new ModoRegistroRefeicao(new RefeicaoService(dao, new MetricaDiariaDAOMemoria()));
 
     @BeforeEach
     void entrarComoPaciente() {
@@ -86,6 +97,12 @@ class ModoRegistroRefeicaoTest {
     @Test
     void recusaNumeroEscritoComoTexto() {
         assertThrows(ChatbotException.class, () -> modo.interpretar(JSON_DA_SPEC.replace("32.5", "\"32,5\"")));
+    }
+
+    @Test
+    void recusaDescricaoQueNaoEhTexto() {
+        String json = JSON_DA_SPEC.replace("\"Arroz branco, frango grelhado e salada de alface\"", "[\"arroz\"]");
+        assertThrows(ChatbotException.class, () -> modo.interpretar(json));
     }
 
     @Test
