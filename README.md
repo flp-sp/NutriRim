@@ -32,7 +32,9 @@ Sistema de acompanhamento de pacientes renais: nutricionistas gerenciam paciente
 [PREENCHER]
 
 ## Como rodar
-- Java 21 (LTS)
-- Maven: [PREENCHER: comandos de build e execução]
+- Java 21 (LTS) ou superior
+- Maven 3.9 ou superior
+- Compilar: `mvn compile`
+- Executar: `mvn javafx:run`
 - Banco PostgreSQL: [PREENCHER: script SQL de criação do banco]
 - Configuração: copiar `.env.example` para `.env` e preencher os valores

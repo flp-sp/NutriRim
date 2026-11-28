@@ -1,0 +1,67 @@
+/*
+ * Estilo do NutriRim, aplicado sobre o tema PrimerLight do AtlantaFX.
+ * Cores tiradas dos protótipos em docs/prototipos-telas.
+ */
+
+.root {
+    -nr-primaria: #1a6b88;
+    -nr-primaria-clara: #1c6e8c;
+    -nr-primaria-escura: #124a62;
+    -nr-fundo: #f1f6f7;
+    -nr-superficie: #ffffff;
+    -nr-texto: #1e2b31;
+    -nr-texto-secundario: #5c6b72;
+    -nr-borda: #dce5e8;
+
+    -fx-font-family: "Segoe UI";
+}
+
+/* Painel da marca (lado esquerdo do login) */
+.painel-marca {
+    -fx-background-color: linear-gradient(to bottom, -nr-primaria-clara, -nr-primaria-escura);
+}
+
+.marca-icone {
+    -fx-background-color: -nr-superficie;
+    -fx-background-radius: 12;
+}
+
+.marca-gota {
+    -fx-fill: -nr-primaria;
+}
+
+.marca-nome {
+    -fx-text-fill: white;
+    -fx-font-family: "Georgia";
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+}
+
+.marca-titulo {
+    -fx-text-fill: white;
+    -fx-font-family: "Georgia";
+    -fx-font-size: 36px;
+    -fx-font-weight: bold;
+}
+
+/* Área do formulário (lado direito do login) */
+.painel-formulario {
+    -fx-background-color: -nr-fundo;
+}
+
+.titulo {
+    -fx-text-fill: -nr-texto;
+    -fx-font-family: "Georgia";
+    -fx-font-size: 32px;
+    -fx-font-weight: bold;
+}
+
+.subtitulo {
+    -fx-text-fill: -nr-texto-secundario;
+    -fx-font-size: 15px;
+}
+
+.rodape {
+    -fx-text-fill: -nr-texto-secundario;
+    -fx-font-size: 12px;
+}

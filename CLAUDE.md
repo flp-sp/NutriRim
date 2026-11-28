@@ -22,7 +22,8 @@ Sistema acadêmico de acompanhamento de pacientes renais. Antes de alterar algo,
 - Java 21 (LTS), Maven, JavaFX com FXML.
 - MVC com DAO; persistência via JDBC e PostgreSQL (Neon). Não usar ORM (JPA/Hibernate).
 - As camadas model, dao e service não podem importar classes do JavaFX.
-- Padrões de projeto adicionais: a definir. `PLANO_ESCALABILIDADE.md` é obrigatório, mas não urgente.
+- Pacote base: `br.com.nutririm`.
+- Padrões de projeto adicionais: Singleton (conexão e sessão) e Strategy (modos do chatbot), ver `docs/BRD/ARQ.md`. `PLANO_ESCALABILIDADE.md` é obrigatório, mas não urgente.
 
 ## Decisões já tomadas
 - Login do paciente: primeiro e último nome sem espaços, com sufixo de três dígitos em caso de duplicidade; senha de 8 letras aleatórias mistas, armazenada como hash.
@@ -30,3 +31,7 @@ Sistema acadêmico de acompanhamento de pacientes renais. Antes de alterar algo,
 - Chatbot: Gemini Free, chave em `.env`; resposta em JSON processada pelo sistema; `id_paciente` associado ao salvar; 5 mensagens anteriores em memória da sessão.
 - Modelo de dados: uma tabela `pacientes` com dados atuais (sem histórico) e prescrição vigente; `refeicao` e `metrica_diaria` separadas.
 - CRUD conforme a necessidade de cada funcionalidade.
+- Nomenclatura de tabelas e colunas: segue o `docs/MODELAGEM/DATABASE.md`; o script SQL se adequa a ele.
+- Senha armazenada com BCrypt (jBCrypt).
+- TFGe: informada pelo nutricionista no cadastro. Cálculo pela CKD-EPI: a definir (exige creatinina, que não está no modelo).
+- Dashboard: mostra o consumido comparado ao limite. Alertas: a definir.

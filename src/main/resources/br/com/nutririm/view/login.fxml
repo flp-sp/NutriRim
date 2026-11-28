@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.SVGPath?>
+
+<!-- Tela inicial. Layout base: marca à esquerda, formulário à direita (posição e cores dos protótipos). -->
+<GridPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+          fx:controller="br.com.nutririm.controller.LoginController">
+
+    <columnConstraints>
+        <ColumnConstraints percentWidth="46"/>
+        <ColumnConstraints percentWidth="54"/>
+    </columnConstraints>
+    <rowConstraints>
+        <RowConstraints vgrow="ALWAYS"/>
+    </rowConstraints>
+
+    <!-- Painel da marca -->
+    <VBox styleClass="painel-marca" GridPane.columnIndex="0" spacing="16">
+        <padding>
+            <Insets top="48" right="48" bottom="48" left="48"/>
+        </padding>
+
+        <HBox spacing="12" alignment="CENTER_LEFT">
+            <StackPane styleClass="marca-icone" minWidth="44" minHeight="44" maxWidth="44" maxHeight="44">
+                <SVGPath styleClass="marca-gota"
+                         content="M12 2 C12 2 5 10 5 14.5 A7 7 0 0 0 19 14.5 C19 10 12 2 12 2 Z"/>
+            </StackPane>
+            <Label styleClass="marca-nome" text="NutriRim"/>
+        </HBox>
+
+        <Region VBox.vgrow="ALWAYS"/>
+        <Label styleClass="marca-titulo" wrapText="true"
+               text="Sistema de acompanhamento de pacientes renais"/>
+        <Region VBox.vgrow="ALWAYS"/>
+    </VBox>
+
+    <!-- Área do formulário (o login será implementado na autenticação do nutricionista) -->
+    <StackPane styleClass="painel-formulario" GridPane.columnIndex="1">
+        <VBox spacing="8" maxWidth="420" alignment="CENTER_LEFT">
+            <Label styleClass="titulo" text="Entrar"/>
+            <Label styleClass="subtitulo" wrapText="true" text="Formulário de acesso em construção."/>
+        </VBox>
+
+        <Label styleClass="rodape" text="Projeto com fins acadêmicos." StackPane.alignment="BOTTOM_CENTER">
+            <StackPane.margin>
+                <Insets bottom="24"/>
+            </StackPane.margin>
+        </Label>
+    </StackPane>
+</GridPane>
