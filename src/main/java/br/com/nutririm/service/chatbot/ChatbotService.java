@@ -4,6 +4,7 @@ import br.com.nutririm.exception.ChatbotException;
 import br.com.nutririm.exception.DAOException;
 import br.com.nutririm.exception.ValidacaoException;
 import br.com.nutririm.model.Paciente;
+import br.com.nutririm.model.Usuario;
 import br.com.nutririm.service.Sessao;
 
 /**
@@ -36,6 +37,17 @@ public class ChatbotService {
         }
 
         String resposta = cliente.gerar(modo.montarInstrucao(paciente), texto, modo.respostaEmJson());
+
+        // o Gemini pode demorar; se outro usuário entrou nesse meio tempo, a resposta não pode
+        // virar refeição nem memória da conversa dele
+        if (!aindaLogado(paciente)) {
+            throw new ChatbotException("A sessão mudou antes da resposta chegar. Nada foi registrado.");
+        }
         return modo.tratarResposta(texto, resposta);
+    }
+
+    private static boolean aindaLogado(Paciente paciente) {
+        Usuario atual = Sessao.getInstancia().getUsuario();
+        return atual instanceof Paciente logado && logado.getId() == paciente.getId();
     }
 }

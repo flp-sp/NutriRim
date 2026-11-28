@@ -224,6 +224,23 @@ package service {
       +listar(): List<Mensagem>
       +limpar(): void
     }
+
+    class RespostaChatbot <<record>> {
+      texto: String
+      refeicao: Refeicao
+    }
+  }
+
+  class CredenciaisPaciente <<record>> {
+    login: String
+    senha: String
+  }
+
+  class ConsumoDoDia <<record>> {
+    data: LocalDate
+    nutrientes: List<ConsumoNutriente>
+    resumo: ResumoDia
+    refeicoes: List<Refeicao>
   }
 }
 
@@ -265,4 +282,10 @@ ChatbotService ..> ModoChatbot
 ModoRegistroRefeicao --> RefeicaoService
 ModoDuvida --> MetricaDiariaDAO
 ModoDuvida ..> HistoricoConversa
+ChatbotService ..> RespostaChatbot
+RespostaChatbot --> Refeicao
+PacienteService ..> CredenciaisPaciente
+DashboardService ..> ConsumoDoDia
+ConsumoDoDia --> ConsumoNutriente
+ConsumoDoDia --> ResumoDia
 @enduml

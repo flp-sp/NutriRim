@@ -1,6 +1,12 @@
 package br.com.nutririm.service.chatbot;
 
+import br.com.nutririm.dao.MetricaDiariaDAO;
+import br.com.nutririm.exception.ChatbotException;
 import br.com.nutririm.exception.ValidacaoException;
+import br.com.nutririm.model.ConsumoNutriente;
+import br.com.nutririm.model.EstagioDoenca;
+import br.com.nutririm.model.MetricaDiaria;
+import br.com.nutririm.model.ModalidadeTratamento;
 import br.com.nutririm.model.Paciente;
 import br.com.nutririm.model.Sexo;
 import br.com.nutririm.service.Sessao;
@@ -9,6 +15,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import java.time.LocalDate;
+import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
@@ -50,12 +57,83 @@ class ChatbotServiceTest {
         }
     }
 
+    // cliente que troca o usuário logado enquanto "espera" o Gemini
+    private static class ClienteQueTrocaASessao extends GeminiClient {
+        private final Runnable trocaDeSessao;
+
+        ClienteQueTrocaASessao(Runnable trocaDeSessao) {
+            this.trocaDeSessao = trocaDeSessao;
+        }
+
+        @Override
+        public String gerar(String instrucao, String mensagem, boolean respostaEmJson) {
+            trocaDeSessao.run();
+            return "Hoje é melhor evitar banana.";
+        }
+    }
+
+    // modo de dúvida sem banco: a métrica do dia volta vazia
+    private static ModoDuvida modoDuvidaSemBanco() {
+        return new ModoDuvida(new MetricaDiariaDAO() {
+            @Override
+            public MetricaDiaria recalcularDoDia(int idPaciente, LocalDate data) {
+                return new MetricaDiaria(idPaciente, data);
+            }
+
+            @Override
+            public List<ConsumoNutriente> compararComPrescricao(int idPaciente, LocalDate data) {
+                return List.of();
+            }
+        });
+    }
+
+    private static Paciente paciente(int id, String nome) {
+        Paciente paciente = new Paciente(1, nome, LocalDate.of(1960, 3, 10), Sexo.M);
+        paciente.setId(id);
+        paciente.setEstagioDoenca(EstagioDoenca.G3A);
+        paciente.setModalidadeTratamento(ModalidadeTratamento.CONSERVADOR);
+        paciente.setPesoKg(70);
+        paciente.setAlturaCm(175);
+        return paciente;
+    }
+
     private final ClienteFalso cliente = new ClienteFalso();
     private final ChatbotService servico = new ChatbotService(cliente);
 
     @BeforeEach
     void entrarComoPaciente() {
-        Sessao.getInstancia().iniciar(new Paciente(1, "Alberto Silva Santos", LocalDate.of(1960, 3, 10), Sexo.M));
+        Sessao.getInstancia().iniciar(paciente(1, "Alberto Silva Santos"));
+    }
+
+    @Test
+    void outroPacienteEntrouDuranteARespostaNaoHerdaAConversa() {
+        Paciente outro = paciente(2, "Maria Souza");
+        ChatbotService servicoComTroca = new ChatbotService(
+                new ClienteQueTrocaASessao(() -> Sessao.getInstancia().iniciar(outro)));
+
+        ChatbotException erro = assertThrows(ChatbotException.class,
+                () -> servicoComTroca.enviar("posso comer banana?", modoDuvidaSemBanco()));
+
+        assertTrue(erro.getMessage().contains("Nada foi registrado"));
+        assertTrue(Sessao.getInstancia().getHistoricoConversa().listar().isEmpty());
+    }
+
+    @Test
+    void pacienteSaiuDuranteARespostaNadaEhRegistrado() {
+        ChatbotService servicoComSaida = new ChatbotService(
+                new ClienteQueTrocaASessao(() -> Sessao.getInstancia().encerrar()));
+
+        assertThrows(ChatbotException.class, () -> servicoComSaida.enviar("comi arroz", new ModoEco()));
+    }
+
+    @Test
+    void mesmoPacienteEntrouDeNovoContinuaValendo() throws Exception {
+        ChatbotService servicoMesmoPaciente = new ChatbotService(new ClienteQueTrocaASessao(
+                () -> Sessao.getInstancia().iniciar(paciente(1, "Alberto Silva Santos"))));
+
+        RespostaChatbot resposta = servicoMesmoPaciente.enviar("comi arroz", new ModoEco());
+
+        assertEquals("eco: Hoje é melhor evitar banana.", resposta.texto());
     }
 
     @AfterEach
