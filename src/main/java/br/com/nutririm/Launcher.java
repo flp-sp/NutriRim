@@ -1,10 +1,8 @@
 package br.com.nutririm;
 
 /**
- * Ponto de entrada para rodar pela IDE.
- * Uma classe que não estende {@link javafx.application.Application} evita o erro
- * "JavaFX runtime components are missing" quando o JavaFX está no classpath.
- * Pelo Maven, use {@code mvn javafx:run}.
+ * Usada para rodar pela IDE. Chamar a App direto dá o erro
+ * "JavaFX runtime components are missing".
  */
 public final class Launcher {
 

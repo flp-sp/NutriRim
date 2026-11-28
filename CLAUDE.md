@@ -29,7 +29,7 @@ Sistema acadêmico de acompanhamento de pacientes renais. Antes de alterar algo,
 - Login do paciente: primeiro e último nome sem espaços, com sufixo de três dígitos em caso de duplicidade; senha de 8 letras aleatórias mistas, armazenada como hash.
 - Nutricionista: login por e-mail, senha com mínimo de 8 caracteres (letras e números).
 - Chatbot: Gemini Free, chave em `.env`; resposta em JSON processada pelo sistema; `id_paciente` associado ao salvar; 5 mensagens anteriores em memória da sessão.
-- Modelo de dados: uma tabela `pacientes` com dados atuais (sem histórico) e prescrição vigente; `refeicao` e `metrica_diaria` separadas.
+- Modelo de dados: uma tabela `paciente` com dados atuais (sem histórico) e prescrição vigente; `refeicao` e `metrica_diaria` separadas.
 - CRUD conforme a necessidade de cada funcionalidade.
 - Nomenclatura de tabelas e colunas: segue o `docs/MODELAGEM/DATABASE.md`; o script SQL se adequa a ele.
 - Senha armazenada com BCrypt (jBCrypt).

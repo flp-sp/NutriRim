@@ -1,6 +1,7 @@
 package br.com.nutririm;
 
 import atlantafx.base.theme.PrimerLight;
+import br.com.nutririm.config.ConexaoBD;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -12,8 +13,7 @@ import java.net.URL;
 import java.util.Objects;
 
 /**
- * Aplicação JavaFX do NutriRim.
- * Aplica o tema, carrega a tela inicial (login) e abre a janela principal.
+ * Classe principal do JavaFX. Abre a janela com a tela de login.
  */
 public class App extends Application {
 
@@ -25,7 +25,7 @@ public class App extends Application {
 
     @Override
     public void start(Stage palco) throws IOException {
-        // Tema base do AtlantaFX; as cores do NutriRim ficam em css/nutririm.css
+        // tema do AtlantaFX, as cores do sistema ficam no nutririm.css
         Application.setUserAgentStylesheet(new PrimerLight().getUserAgentStylesheet());
 
         Parent raiz = FXMLLoader.load(recurso("view/login.fxml"));
@@ -39,10 +39,12 @@ public class App extends Application {
         palco.show();
     }
 
-    /**
-     * Localiza um arquivo em src/main/resources/br/com/nutririm.
-     * Falha logo na abertura se o arquivo não existir, em vez de gerar um erro confuso depois.
-     */
+    @Override
+    public void stop() {
+        ConexaoBD.encerrar();
+    }
+
+    // Busca arquivos em src/main/resources/br/com/nutririm
     private static URL recurso(String caminho) {
         return Objects.requireNonNull(App.class.getResource(caminho), "Recurso não encontrado: " + caminho);
     }

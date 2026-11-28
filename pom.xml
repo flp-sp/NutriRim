@@ -18,10 +18,11 @@
         <javafx.version>21.0.5</javafx.version>
         <atlantafx.version>2.0.1</atlantafx.version>
         <dotenv.version>3.0.2</dotenv.version>
+        <postgresql.version>42.7.4</postgresql.version>
+        <junit.version>5.11.3</junit.version>
     </properties>
 
     <dependencies>
-        <!-- Interface gráfica -->
         <dependency>
             <groupId>org.openjfx</groupId>
             <artifactId>javafx-controls</artifactId>
@@ -33,18 +34,29 @@
             <version>${javafx.version}</version>
         </dependency>
 
-        <!-- Tema visual sugerido em docs/BRD/POO.md -->
         <dependency>
             <groupId>io.github.mkpaz</groupId>
             <artifactId>atlantafx-base</artifactId>
             <version>${atlantafx.version}</version>
         </dependency>
 
-        <!-- Leitura do arquivo .env (chave do Gemini e dados do banco) -->
         <dependency>
             <groupId>io.github.cdimascio</groupId>
             <artifactId>dotenv-java</artifactId>
             <version>${dotenv.version}</version>
+        </dependency>
+
+        <dependency>
+            <groupId>org.postgresql</groupId>
+            <artifactId>postgresql</artifactId>
+            <version>${postgresql.version}</version>
+        </dependency>
+
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter</artifactId>
+            <version>${junit.version}</version>
+            <scope>test</scope>
         </dependency>
     </dependencies>
 
@@ -56,7 +68,12 @@
                 <version>3.13.0</version>
             </plugin>
 
-            <!-- mvn javafx:run -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>3.5.2</version>
+            </plugin>
+
             <plugin>
                 <groupId>org.openjfx</groupId>
                 <artifactId>javafx-maven-plugin</artifactId>
@@ -64,7 +81,6 @@
                 <configuration>
                     <mainClass>br.com.nutririm.App</mainClass>
                     <options>
-                        <!-- Evita o aviso de "restricted method" ao carregar as bibliotecas nativas do JavaFX -->
                         <option>--enable-native-access=javafx.graphics</option>
                     </options>
                 </configuration>

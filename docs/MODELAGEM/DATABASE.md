@@ -79,9 +79,10 @@ Consolidado diário dos nutrientes consumidos, somando as refeições do dia. É
 
 # Regras
 
-- Antropometria, exame e prescrição são dados atuais armazenados em `pacientes`; não há histórico desses registros.
+- Tabelas no banco: `nutricionista`, `paciente`, `refeicao` e `metrica_diaria`, com as colunas descritas acima. Script em `scripts/sql/script_tabelas_nutririm.sql`.
+- Antropometria, exame e prescrição são dados atuais armazenados em `paciente`; não há histórico desses registros.
 - Idade e IMC não são armazenados, são calculados. IMC = peso (kg) / altura (m)².
-- TFGe é calculada pela equação padrão CKD-EPI (sem coeficiente de raça).
+- TFGe é informada pelo nutricionista no cadastro. Cálculo pela equação CKD-EPI: a definir (exige creatinina, que não está no modelo).
 - O login do paciente é único; nomes repetidos recebem sufixo de três dígitos no login.
 - Apenas uma métrica diária por paciente por data.
 - Senha armazenada somente como hash.

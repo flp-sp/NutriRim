@@ -11,7 +11,6 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.shape.SVGPath?>
 
-<!-- Tela inicial. Layout base: marca à esquerda, formulário à direita (posição e cores dos protótipos). -->
 <GridPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
           fx:controller="br.com.nutririm.controller.LoginController">
 
@@ -43,7 +42,7 @@
         <Region VBox.vgrow="ALWAYS"/>
     </VBox>
 
-    <!-- Área do formulário (o login será implementado na autenticação do nutricionista) -->
+    <!-- Formulário -->
     <StackPane styleClass="painel-formulario" GridPane.columnIndex="1">
         <VBox spacing="8" maxWidth="420" alignment="CENTER_LEFT">
             <Label styleClass="titulo" text="Entrar"/>

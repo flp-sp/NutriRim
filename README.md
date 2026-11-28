@@ -35,6 +35,7 @@ Sistema de acompanhamento de pacientes renais: nutricionistas gerenciam paciente
 - Java 21 (LTS) ou superior
 - Maven 3.9 ou superior
 - Compilar: `mvn compile`
+- Testes: `mvn test`
 - Executar: `mvn javafx:run`
-- Banco PostgreSQL: [PREENCHER: script SQL de criação do banco]
-- Configuração: copiar `.env.example` para `.env` e preencher os valores
+- Banco PostgreSQL: criar o banco no Neon e rodar `scripts/sql/script_tabelas_nutririm.sql` nele
+- Configuração: copiar `.env.example` para `.env` e preencher os valores (no Neon, manter `?sslmode=require` no fim da `DB_URL`)
