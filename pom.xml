@@ -19,6 +19,7 @@
         <atlantafx.version>2.0.1</atlantafx.version>
         <dotenv.version>3.0.2</dotenv.version>
         <postgresql.version>42.7.4</postgresql.version>
+        <jbcrypt.version>0.4</jbcrypt.version>
         <junit.version>5.11.3</junit.version>
     </properties>
 
@@ -50,6 +51,12 @@
             <groupId>org.postgresql</groupId>
             <artifactId>postgresql</artifactId>
             <version>${postgresql.version}</version>
+        </dependency>
+
+        <dependency>
+            <groupId>org.mindrot</groupId>
+            <artifactId>jbcrypt</artifactId>
+            <version>${jbcrypt.version}</version>
         </dependency>
 
         <dependency>

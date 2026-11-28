@@ -2,13 +2,13 @@ package br.com.nutririm;
 
 import atlantafx.base.theme.PrimerLight;
 import br.com.nutririm.config.ConexaoBD;
+import br.com.nutririm.controller.Navegador;
+import br.com.nutririm.controller.Tela;
 import javafx.application.Application;
-import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 
-import java.io.IOException;
 import java.net.URL;
 import java.util.Objects;
 
@@ -24,13 +24,14 @@ public class App extends Application {
     private static final double ALTURA_MINIMA = 600;
 
     @Override
-    public void start(Stage palco) throws IOException {
+    public void start(Stage palco) {
         // tema do AtlantaFX, as cores do sistema ficam no nutririm.css
         Application.setUserAgentStylesheet(new PrimerLight().getUserAgentStylesheet());
 
-        Parent raiz = FXMLLoader.load(recurso("view/login.fxml"));
+        Parent raiz = Navegador.carregar(Tela.LOGIN).getRoot();
         Scene cena = new Scene(raiz, LARGURA_INICIAL, ALTURA_INICIAL);
         cena.getStylesheets().add(recurso("css/nutririm.css").toExternalForm());
+        Navegador.iniciar(cena);
 
         palco.setTitle(TITULO);
         palco.setMinWidth(LARGURA_MINIMA);

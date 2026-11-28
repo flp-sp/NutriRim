@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Hyperlink?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<GridPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+          fx:controller="br.com.nutririm.controller.CadastroNutricionistaController">
+
+    <columnConstraints>
+        <ColumnConstraints percentWidth="46"/>
+        <ColumnConstraints percentWidth="54"/>
+    </columnConstraints>
+    <rowConstraints>
+        <RowConstraints vgrow="ALWAYS"/>
+    </rowConstraints>
+
+    <fx:include source="marca.fxml" GridPane.columnIndex="0"/>
+
+    <!-- Formulário -->
+    <StackPane styleClass="painel-formulario" GridPane.columnIndex="1">
+        <VBox spacing="16" maxWidth="420" maxHeight="-Infinity">
+            <VBox spacing="6">
+                <Label styleClass="titulo" text="Criar sua conta"/>
+                <Label styleClass="subtitulo" wrapText="true" text="Cadastro de nutricionista."/>
+            </VBox>
+
+            <VBox spacing="6">
+                <Label styleClass="rotulo-campo" text="Nome completo"/>
+                <TextField fx:id="campoNome" styleClass="campo"/>
+            </VBox>
+
+            <VBox spacing="6">
+                <Label styleClass="rotulo-campo" text="E-mail"/>
+                <TextField fx:id="campoEmail" styleClass="campo" promptText="seu@email.com"/>
+            </VBox>
+
+            <VBox spacing="6">
+                <Label styleClass="rotulo-campo" text="Senha"/>
+                <PasswordField fx:id="campoSenha" styleClass="campo"
+                               promptText="Mínimo de 8 caracteres, com letras e números"/>
+            </VBox>
+
+            <Label fx:id="mensagemErro" styleClass="mensagem-erro" wrapText="true" maxWidth="Infinity"
+                   visible="false" managed="false"/>
+
+            <Button fx:id="botaoCriar" styleClass="botao-primario" text="Criar conta" maxWidth="Infinity"
+                    defaultButton="true" onAction="#criarConta"/>
+
+            <HBox alignment="CENTER" spacing="2">
+                <Label styleClass="texto-secundario" text="Já tem conta?"/>
+                <Hyperlink styleClass="link" text="Entrar" onAction="#voltarParaLogin"/>
+            </HBox>
+        </VBox>
+
+        <Label styleClass="rodape" text="Projeto com fins acadêmicos." StackPane.alignment="BOTTOM_CENTER">
+            <StackPane.margin>
+                <Insets bottom="24"/>
+            </StackPane.margin>
+        </Label>
+    </StackPane>
+</GridPane>

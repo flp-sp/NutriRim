@@ -1,0 +1,101 @@
+package br.com.nutririm.service;
+
+import br.com.nutririm.dao.NutricionistaDAO;
+import br.com.nutririm.exception.DAOException;
+import br.com.nutririm.exception.ValidacaoException;
+import br.com.nutririm.model.Nutricionista;
+
+import java.util.Locale;
+import java.util.regex.Pattern;
+
+/**
+ * Cadastro e login dos usuários.
+ */
+public class AutenticacaoService {
+
+    private static final int TAMANHO_MINIMO_SENHA = 8;
+    private static final Pattern FORMATO_EMAIL = Pattern.compile("^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$");
+
+    private final NutricionistaDAO nutricionistaDAO;
+    private final SenhaService senhaService;
+
+    public AutenticacaoService() {
+        this(new NutricionistaDAO(), new SenhaService());
+    }
+
+    public AutenticacaoService(NutricionistaDAO nutricionistaDAO, SenhaService senhaService) {
+        this.nutricionistaDAO = nutricionistaDAO;
+        this.senhaService = senhaService;
+    }
+
+    public Nutricionista cadastrarNutricionista(String nome, String email, String senha)
+            throws ValidacaoException, DAOException {
+        String nomeLimpo = limpar(nome);
+        String emailLimpo = normalizarEmail(email);
+
+        if (nomeLimpo.isEmpty()) {
+            throw new ValidacaoException("Informe o nome completo.");
+        }
+        validarEmail(emailLimpo);
+        validarSenha(senha);
+        if (nutricionistaDAO.buscarPorEmail(emailLimpo) != null) {
+            throw new ValidacaoException("Já existe uma conta com este e-mail.");
+        }
+
+        Nutricionista nutricionista = new Nutricionista(nomeLimpo, emailLimpo);
+        nutricionista.setSenhaHash(senhaService.gerarHash(senha));
+        nutricionistaDAO.salvar(nutricionista);
+        return nutricionista;
+    }
+
+    // confere e-mail e senha e, se estiverem certos, abre a sessão
+    public Nutricionista entrarNutricionista(String email, String senha) throws ValidacaoException, DAOException {
+        String emailLimpo = normalizarEmail(email);
+        if (emailLimpo.isEmpty() || senha == null || senha.isEmpty()) {
+            throw new ValidacaoException("Informe o e-mail e a senha.");
+        }
+
+        Nutricionista nutricionista = nutricionistaDAO.buscarPorEmail(emailLimpo);
+        // mesma mensagem para e-mail inexistente e senha errada, para não revelar quais e-mails têm conta
+        if (nutricionista == null || !senhaService.verificar(senha, nutricionista.getSenhaHash())) {
+            throw new ValidacaoException("E-mail ou senha incorretos.");
+        }
+
+        Sessao.getInstancia().iniciar(nutricionista);
+        return nutricionista;
+    }
+
+    public void sair() {
+        Sessao.getInstancia().encerrar();
+    }
+
+    // mínimo de 8 caracteres, com pelo menos uma letra e um número
+    static void validarSenha(String senha) throws ValidacaoException {
+        if (senha == null || senha.length() < TAMANHO_MINIMO_SENHA) {
+            throw new ValidacaoException("A senha precisa ter no mínimo " + TAMANHO_MINIMO_SENHA + " caracteres.");
+        }
+        boolean temLetra = senha.chars().anyMatch(Character::isLetter);
+        boolean temNumero = senha.chars().anyMatch(Character::isDigit);
+        if (!temLetra || !temNumero) {
+            throw new ValidacaoException("A senha precisa ter letras e números.");
+        }
+    }
+
+    static void validarEmail(String email) throws ValidacaoException {
+        if (email.isEmpty()) {
+            throw new ValidacaoException("Informe o e-mail.");
+        }
+        if (!FORMATO_EMAIL.matcher(email).matches()) {
+            throw new ValidacaoException("E-mail inválido.");
+        }
+    }
+
+    // e-mail sem espaços e em minúsculas, para Ana@x.com e ana@x.com serem a mesma conta
+    static String normalizarEmail(String email) {
+        return limpar(email).toLowerCase(Locale.ROOT);
+    }
+
+    private static String limpar(String texto) {
+        return texto == null ? "" : texto.strip();
+    }
+}

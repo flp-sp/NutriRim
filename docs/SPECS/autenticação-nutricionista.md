@@ -1,7 +1,7 @@
 # Especificação
 - Nome: Autenticação dos usuários `nutricionistas`
 - Descrição: Esta especificação trata do fluxo de login e cadastro dos usuários do tipo nutricionista
-- Status: não iniciada
+- Status: implementada
 - Requisitos relacionados: `RF01` e `RF02`
 
 Por padrão o aplicativo abre na tela de login

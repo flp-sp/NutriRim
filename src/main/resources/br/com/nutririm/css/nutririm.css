@@ -9,6 +9,10 @@
     -nr-texto: #1e2b31;
     -nr-texto-secundario: #5c6b72;
     -nr-borda: #dce5e8;
+    -nr-erro: #b3261e;
+    -nr-erro-fundo: #fdecea;
+    -nr-sucesso: #1e6b45;
+    -nr-sucesso-fundo: #e6f4ec;
 
     -fx-font-family: "Segoe UI";
 }
@@ -60,5 +64,108 @@
 
 .rodape {
     -fx-text-fill: -nr-texto-secundario;
+    -fx-font-size: 12px;
+}
+
+/* Formulários */
+.rotulo-campo {
+    -fx-text-fill: -nr-texto;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+}
+
+.campo {
+    -fx-background-color: -nr-superficie;
+    -fx-background-radius: 10;
+    -fx-border-color: -nr-borda;
+    -fx-border-radius: 10;
+    -fx-padding: 10 14;
+    -fx-font-size: 14px;
+}
+
+.campo:focused {
+    -fx-border-color: -nr-primaria;
+}
+
+.botao-primario {
+    -fx-background-color: -nr-primaria;
+    -fx-background-radius: 10;
+    -fx-text-fill: white;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-padding: 12 0;
+    -fx-cursor: hand;
+}
+
+.botao-primario:hover {
+    -fx-background-color: -nr-primaria-escura;
+}
+
+.texto-secundario {
+    -fx-text-fill: -nr-texto-secundario;
+}
+
+.link {
+    -fx-text-fill: -nr-primaria;
+    -fx-font-weight: bold;
+    -fx-border-color: transparent;
+    -fx-padding: 0;
+    -fx-underline: false;
+}
+
+.mensagem-erro {
+    -fx-text-fill: -nr-erro;
+    -fx-background-color: -nr-erro-fundo;
+    -fx-background-radius: 8;
+    -fx-padding: 8 12;
+}
+
+.mensagem-sucesso {
+    -fx-text-fill: -nr-sucesso;
+    -fx-background-color: -nr-sucesso-fundo;
+    -fx-background-radius: 8;
+    -fx-padding: 8 12;
+}
+
+/* Painel com barra lateral */
+.barra-lateral {
+    -fx-background-color: -nr-primaria-escura;
+}
+
+.barra-lateral .marca-nome {
+    -fx-font-size: 20px;
+}
+
+.etiqueta-area {
+    -fx-text-fill: white;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-background-color: rgba(255, 255, 255, 0.15);
+    -fx-background-radius: 12;
+    -fx-padding: 4 10;
+}
+
+.usuario-lateral {
+    -fx-border-color: rgba(255, 255, 255, 0.15) transparent transparent transparent;
+    -fx-padding: 14 4 0 4;
+}
+
+.avatar {
+    -fx-background-color: #e3eef2;
+    -fx-background-radius: 18;
+}
+
+.avatar-inicial {
+    -fx-text-fill: -nr-primaria-escura;
+    -fx-font-weight: bold;
+}
+
+.usuario-nome {
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+.usuario-papel {
+    -fx-text-fill: rgba(255, 255, 255, 0.7);
     -fx-font-size: 12px;
 }

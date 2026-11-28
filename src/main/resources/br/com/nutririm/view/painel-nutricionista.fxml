@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.SVGPath?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="br.com.nutririm.controller.PainelNutricionistaController"
+            styleClass="painel-formulario">
+
+    <!-- Barra lateral -->
+    <left>
+        <VBox styleClass="barra-lateral" prefWidth="240" spacing="14">
+            <padding>
+                <Insets top="24" right="16" bottom="20" left="16"/>
+            </padding>
+
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <StackPane styleClass="marca-icone" minWidth="36" minHeight="36" maxWidth="36" maxHeight="36">
+                    <SVGPath styleClass="marca-gota"
+                             content="M12 2 C12 2 5 10 5 14.5 A7 7 0 0 0 19 14.5 C19 10 12 2 12 2 Z"/>
+                </StackPane>
+                <Label styleClass="marca-nome" text="NutriRim"/>
+            </HBox>
+            <Label styleClass="etiqueta-area" text="Área do nutricionista"/>
+
+            <Region VBox.vgrow="ALWAYS"/>
+
+            <HBox styleClass="usuario-lateral" spacing="10" alignment="CENTER_LEFT">
+                <StackPane styleClass="avatar" minWidth="36" minHeight="36" maxWidth="36" maxHeight="36">
+                    <Label fx:id="inicialUsuario" styleClass="avatar-inicial"/>
+                </StackPane>
+                <VBox>
+                    <Label fx:id="nomeUsuario" styleClass="usuario-nome"/>
+                    <Label styleClass="usuario-papel" text="Nutricionista"/>
+                </VBox>
+            </HBox>
+        </VBox>
+    </left>
+
+    <!-- Conteúdo -->
+    <center>
+        <VBox spacing="8">
+            <padding>
+                <Insets top="32" right="40" bottom="32" left="40"/>
+            </padding>
+            <Label fx:id="saudacao" styleClass="titulo"/>
+        </VBox>
+    </center>
+</BorderPane>

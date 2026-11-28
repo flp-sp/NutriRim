@@ -1,0 +1,21 @@
+package br.com.nutririm.controller;
+
+/**
+ * Telas do sistema e o arquivo FXML de cada uma (em resources/br/com/nutririm/view).
+ */
+public enum Tela {
+
+    LOGIN("login.fxml"),
+    CADASTRO_NUTRICIONISTA("cadastro-nutricionista.fxml"),
+    PAINEL_NUTRICIONISTA("painel-nutricionista.fxml");
+
+    private final String arquivo;
+
+    Tela(String arquivo) {
+        this.arquivo = arquivo;
+    }
+
+    public String getArquivo() {
+        return arquivo;
+    }
+}
