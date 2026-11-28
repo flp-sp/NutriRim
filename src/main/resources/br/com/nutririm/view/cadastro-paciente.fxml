@@ -1,0 +1,230 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextArea?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="br.com.nutririm.controller.CadastroPacienteController"
+            styleClass="painel-formulario">
+
+    <left>
+        <fx:include source="barra-lateral-nutricionista.fxml"/>
+    </left>
+
+    <center>
+        <ScrollPane fx:id="rolagem" styleClass="rolagem" fitToWidth="true">
+            <VBox spacing="20">
+                <padding>
+                    <Insets top="32" right="40" bottom="32" left="40"/>
+                </padding>
+
+                <VBox spacing="4">
+                    <Label styleClass="titulo" text="Novo paciente"/>
+                    <Label styleClass="subtitulo" wrapText="true"
+                           text="O login e a senha do paciente são gerados ao salvar."/>
+                </VBox>
+
+                <!-- Formulário -->
+                <VBox fx:id="formulario" spacing="20">
+
+                    <VBox styleClass="cartao" spacing="14">
+                        <Label styleClass="titulo-secao" text="Identificação"/>
+                        <GridPane hgap="16" vgap="12">
+                            <columnConstraints>
+                                <ColumnConstraints percentWidth="33.3"/>
+                                <ColumnConstraints percentWidth="33.3"/>
+                                <ColumnConstraints percentWidth="33.4"/>
+                            </columnConstraints>
+                            <VBox spacing="6" GridPane.columnIndex="0" GridPane.rowIndex="0" GridPane.columnSpan="3">
+                                <Label styleClass="rotulo-campo" text="Nome completo"/>
+                                <TextField fx:id="campoNome" styleClass="campo"/>
+                            </VBox>
+                            <VBox spacing="6" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                                <Label styleClass="rotulo-campo" text="Data de nascimento"/>
+                                <DatePicker fx:id="campoNascimento" styleClass="campo" maxWidth="Infinity"/>
+                            </VBox>
+                            <VBox spacing="6" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                                <Label styleClass="rotulo-campo" text="Sexo"/>
+                                <ComboBox fx:id="campoSexo" styleClass="campo" maxWidth="Infinity" promptText="Selecione"/>
+                            </VBox>
+                        </GridPane>
+                    </VBox>
+
+                    <VBox styleClass="cartao" spacing="14">
+                        <Label styleClass="titulo-secao" text="Clínico e tratamento"/>
+                        <GridPane hgap="16" vgap="12">
+                            <columnConstraints>
+                                <ColumnConstraints percentWidth="33.3"/>
+                                <ColumnConstraints percentWidth="33.3"/>
+                                <ColumnConstraints percentWidth="33.4"/>
+                            </columnConstraints>
+                            <VBox spacing="6" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                                <Label styleClass="rotulo-campo" text="Estágio da doença renal"/>
+                                <ComboBox fx:id="campoEstagio" styleClass="campo" maxWidth="Infinity" promptText="Selecione"/>
+                            </VBox>
+                            <VBox spacing="6" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                                <Label styleClass="rotulo-campo" text="Modalidade de tratamento"/>
+                                <ComboBox fx:id="campoModalidade" styleClass="campo" maxWidth="Infinity" promptText="Selecione"/>
+                            </VBox>
+                            <VBox spacing="6" GridPane.columnIndex="0" GridPane.rowIndex="1" GridPane.columnSpan="3">
+                                <Label styleClass="rotulo-campo" text="Outras doenças associadas (opcional)"/>
+                                <TextField fx:id="campoOutrasDoencas" styleClass="campo" promptText="Ex.: diabetes, hipertensão"/>
+                            </VBox>
+                            <VBox spacing="6" GridPane.columnIndex="0" GridPane.rowIndex="2" GridPane.columnSpan="3">
+                                <Label styleClass="rotulo-campo" text="Alergias e intolerâncias alimentares (opcional)"/>
+                                <TextField fx:id="campoAlergias" styleClass="campo"/>
+                            </VBox>
+                        </GridPane>
+                    </VBox>
+
+                    <VBox styleClass="cartao" spacing="14">
+                        <Label styleClass="titulo-secao" text="Antropometria atual"/>
+                        <GridPane hgap="16" vgap="12">
+                            <columnConstraints>
+                                <ColumnConstraints percentWidth="33.3"/>
+                                <ColumnConstraints percentWidth="33.3"/>
+                                <ColumnConstraints percentWidth="33.4"/>
+                            </columnConstraints>
+                            <VBox spacing="6" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                                <Label styleClass="rotulo-campo" text="Peso (kg)"/>
+                                <TextField fx:id="campoPeso" styleClass="campo"/>
+                            </VBox>
+                            <VBox spacing="6" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                                <Label styleClass="rotulo-campo" text="Altura (cm)"/>
+                                <TextField fx:id="campoAltura" styleClass="campo"/>
+                            </VBox>
+                            <VBox spacing="6" GridPane.columnIndex="2" GridPane.rowIndex="0">
+                                <Label styleClass="rotulo-campo" text="Data da medição"/>
+                                <DatePicker fx:id="campoDataMedicao" styleClass="campo" maxWidth="Infinity"/>
+                            </VBox>
+                        </GridPane>
+                        <Label fx:id="rotuloImc" styleClass="texto-secundario" text="IMC: —"/>
+                    </VBox>
+
+                    <VBox styleClass="cartao" spacing="14">
+                        <Label styleClass="titulo-secao" text="Exames laboratoriais atuais"/>
+                        <GridPane hgap="16" vgap="12">
+                            <columnConstraints>
+                                <ColumnConstraints percentWidth="33.3"/>
+                                <ColumnConstraints percentWidth="33.3"/>
+                                <ColumnConstraints percentWidth="33.4"/>
+                            </columnConstraints>
+                            <VBox spacing="6" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                                <Label styleClass="rotulo-campo" text="Potássio (mEq/L)"/>
+                                <TextField fx:id="campoPotassio" styleClass="campo"/>
+                            </VBox>
+                            <VBox spacing="6" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                                <Label styleClass="rotulo-campo" text="Fósforo (mg/dL)"/>
+                                <TextField fx:id="campoFosforo" styleClass="campo"/>
+                            </VBox>
+                            <VBox spacing="6" GridPane.columnIndex="2" GridPane.rowIndex="0">
+                                <Label styleClass="rotulo-campo" text="TFGe (mL/min/1,73 m²)"/>
+                                <TextField fx:id="campoTfge" styleClass="campo"/>
+                            </VBox>
+                            <VBox spacing="6" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                                <Label styleClass="rotulo-campo" text="Data do exame"/>
+                                <DatePicker fx:id="campoDataExame" styleClass="campo" maxWidth="Infinity"/>
+                            </VBox>
+                        </GridPane>
+                    </VBox>
+
+                    <VBox styleClass="cartao" spacing="14">
+                        <Label styleClass="titulo-secao" text="Prescrição nutricional (limites diários)"/>
+                        <GridPane hgap="16" vgap="12">
+                            <columnConstraints>
+                                <ColumnConstraints percentWidth="33.3"/>
+                                <ColumnConstraints percentWidth="33.3"/>
+                                <ColumnConstraints percentWidth="33.4"/>
+                            </columnConstraints>
+                            <VBox spacing="6" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                                <Label styleClass="rotulo-campo" text="Proteína (g)"/>
+                                <TextField fx:id="campoLimiteProteina" styleClass="campo"/>
+                            </VBox>
+                            <VBox spacing="6" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                                <Label styleClass="rotulo-campo" text="Sódio (mg)"/>
+                                <TextField fx:id="campoLimiteSodio" styleClass="campo"/>
+                            </VBox>
+                            <VBox spacing="6" GridPane.columnIndex="2" GridPane.rowIndex="0">
+                                <Label styleClass="rotulo-campo" text="Potássio (mg)"/>
+                                <TextField fx:id="campoLimitePotassio" styleClass="campo"/>
+                            </VBox>
+                            <VBox spacing="6" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                                <Label styleClass="rotulo-campo" text="Fósforo (mg)"/>
+                                <TextField fx:id="campoLimiteFosforo" styleClass="campo"/>
+                            </VBox>
+                            <VBox spacing="6" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                                <Label styleClass="rotulo-campo" text="Líquidos (mL, opcional)"/>
+                                <TextField fx:id="campoLimiteLiquidos" styleClass="campo"/>
+                            </VBox>
+                            <VBox spacing="6" GridPane.columnIndex="2" GridPane.rowIndex="1">
+                                <Label styleClass="rotulo-campo" text="Início da prescrição"/>
+                                <DatePicker fx:id="campoInicioPrescricao" styleClass="campo" maxWidth="Infinity"/>
+                            </VBox>
+                        </GridPane>
+                    </VBox>
+
+                    <VBox styleClass="cartao" spacing="14">
+                        <Label styleClass="titulo-secao" text="Preferências"/>
+                        <VBox spacing="6">
+                            <Label styleClass="rotulo-campo" text="Alimentos que não consome e preferências (opcional)"/>
+                            <TextArea fx:id="campoPreferencias" styleClass="campo" prefRowCount="2" wrapText="true"/>
+                        </VBox>
+                        <VBox spacing="6">
+                            <Label styleClass="rotulo-campo" text="Medicamentos em uso (opcional)"/>
+                            <TextArea fx:id="campoMedicamentos" styleClass="campo" prefRowCount="2" wrapText="true"/>
+                        </VBox>
+                    </VBox>
+
+                    <Label fx:id="mensagemErro" styleClass="mensagem-erro" wrapText="true" maxWidth="Infinity"
+                           visible="false" managed="false"/>
+
+                    <HBox spacing="12" alignment="CENTER_RIGHT">
+                        <Button styleClass="botao-secundario" text="Cancelar" onAction="#cancelar"/>
+                        <Button fx:id="botaoSalvar" styleClass="botao-primario,botao-compacto" text="Salvar paciente"
+                                onAction="#salvar"/>
+                    </HBox>
+                </VBox>
+
+                <!-- Resultado: login e senha gerados -->
+                <VBox fx:id="painelCredenciais" styleClass="cartao" spacing="16" visible="false" managed="false">
+                    <Label styleClass="titulo-secao" text="Paciente cadastrado"/>
+                    <Label fx:id="rotuloPacienteCadastrado" styleClass="subtitulo" wrapText="true"/>
+                    <GridPane hgap="16" vgap="12">
+                        <columnConstraints>
+                            <ColumnConstraints percentWidth="50"/>
+                            <ColumnConstraints percentWidth="50"/>
+                        </columnConstraints>
+                        <VBox spacing="6" GridPane.columnIndex="0">
+                            <Label styleClass="rotulo-campo" text="Login"/>
+                            <TextField fx:id="campoLoginGerado" styleClass="campo,credencial" editable="false"/>
+                        </VBox>
+                        <VBox spacing="6" GridPane.columnIndex="1">
+                            <Label styleClass="rotulo-campo" text="Senha"/>
+                            <TextField fx:id="campoSenhaGerada" styleClass="campo,credencial" editable="false"/>
+                        </VBox>
+                    </GridPane>
+                    <Label styleClass="aviso" wrapText="true" maxWidth="Infinity"
+                           text="Anote e informe ao paciente. Por segurança, a senha não será mostrada de novo."/>
+                    <HBox spacing="12" alignment="CENTER_RIGHT">
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Button styleClass="botao-secundario" text="Cadastrar outro" onAction="#cadastrarOutro"/>
+                        <Button styleClass="botao-primario,botao-compacto" text="Voltar para pacientes"
+                                onAction="#voltarParaPacientes"/>
+                    </HBox>
+                </VBox>
+            </VBox>
+        </ScrollPane>
+    </center>
+</BorderPane>

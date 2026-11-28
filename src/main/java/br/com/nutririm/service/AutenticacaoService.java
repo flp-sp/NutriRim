@@ -14,6 +14,8 @@ import java.util.regex.Pattern;
 public class AutenticacaoService {
 
     private static final int TAMANHO_MINIMO_SENHA = 8;
+    private static final int TAMANHO_MAXIMO_NOME = 100;    // colunas nome e email da tabela nutricionista
+    private static final int TAMANHO_MAXIMO_EMAIL = 100;
     private static final Pattern FORMATO_EMAIL = Pattern.compile("^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$");
 
     private final NutricionistaDAO nutricionistaDAO;
@@ -35,6 +37,9 @@ public class AutenticacaoService {
 
         if (nomeLimpo.isEmpty()) {
             throw new ValidacaoException("Informe o nome completo.");
+        }
+        if (nomeLimpo.length() > TAMANHO_MAXIMO_NOME) {
+            throw new ValidacaoException("O nome pode ter no máximo " + TAMANHO_MAXIMO_NOME + " caracteres.");
         }
         validarEmail(emailLimpo);
         validarSenha(senha);
@@ -84,6 +89,9 @@ public class AutenticacaoService {
     static void validarEmail(String email) throws ValidacaoException {
         if (email.isEmpty()) {
             throw new ValidacaoException("Informe o e-mail.");
+        }
+        if (email.length() > TAMANHO_MAXIMO_EMAIL) {
+            throw new ValidacaoException("O e-mail pode ter no máximo " + TAMANHO_MAXIMO_EMAIL + " caracteres.");
         }
         if (!FORMATO_EMAIL.matcher(email).matches()) {
             throw new ValidacaoException("E-mail inválido.");

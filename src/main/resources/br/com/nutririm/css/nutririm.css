@@ -169,3 +169,76 @@
     -fx-text-fill: rgba(255, 255, 255, 0.7);
     -fx-font-size: 12px;
 }
+
+/* Cartões e telas internas */
+.cartao {
+    -fx-background-color: -nr-superficie;
+    -fx-background-radius: 14;
+    -fx-border-color: -nr-borda;
+    -fx-border-radius: 14;
+    -fx-padding: 20 24;
+}
+
+.titulo-secao {
+    -fx-text-fill: -nr-texto;
+    -fx-font-family: "Georgia";
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+}
+
+.botao-compacto {
+    -fx-padding: 10 20;
+}
+
+.botao-secundario {
+    -fx-background-color: -nr-superficie;
+    -fx-background-radius: 10;
+    -fx-border-color: -nr-primaria;
+    -fx-border-radius: 10;
+    -fx-text-fill: -nr-primaria;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-padding: 9 20;
+    -fx-cursor: hand;
+}
+
+.botao-secundario:hover {
+    -fx-background-color: #eaf2f5;
+}
+
+.rolagem,
+.rolagem > .viewport {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+}
+
+.aviso {
+    -fx-text-fill: #7a5200;
+    -fx-background-color: #fdf3dc;
+    -fx-background-radius: 8;
+    -fx-padding: 10 12;
+}
+
+.credencial {
+    -fx-font-family: "Consolas";
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+}
+
+.tabela {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+
+/* DatePicker e ComboBox com a mesma altura dos campos de texto */
+.combo-box-base.campo {
+    -fx-padding: 2 4;
+}
+
+.date-picker.campo > .text-field {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-border-color: transparent;
+    -fx-padding: 6 10;
+}

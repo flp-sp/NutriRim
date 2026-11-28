@@ -1,7 +1,7 @@
 # Especificação
 - Nome: Cadastro dos pacientes
 - Descrição: Esta especificação trata do cadastro de pacientes feito por um nutricionista
-- Status: não iniciada
+- Status: implementada
 - Requisitos relacionados: `RF03` e `RNF01`
 
 No painel do nutricionista, ao selecionar `cadastrar paciente`, ele preenche os `Dados necessários` e clica em `salvar`. Os dados são salvos no banco de dados e uma senha de 8 letras aleatórias (maiúsculas e minúsculas) é gerada e informada ao paciente pelo nutricionista.
@@ -9,6 +9,8 @@ No painel do nutricionista, ao selecionar `cadastrar paciente`, ele preenche os 
 O login do paciente é formado pelo primeiro e pelo último nome, sem espaços (ex.: Alberto Silva Santos = AlbertoSantos).
 
 > Em caso de nomes duplicados, adicione um sufixo de três dígitos ao final do login antes de salvar (ex.: AlbertoSantos001, AlbertoSantos002).
+
+No login, acentos e caracteres que não são letras são removidos e cada nome começa com letra maiúscula (ex.: joão d'ávila pereira = JoaoPereira). A senha gerada aparece uma única vez para o nutricionista, logo após salvar; no banco fica apenas o hash.
 
 ## Dados necessários
 

@@ -41,6 +41,6 @@ final class Tarefas {
         if (erro instanceof DAOException) {
             return "Não foi possível acessar o banco de dados. Verifique a conexão e tente de novo.";
         }
-        return "Ocorreu um erro inesperado: " + erro.getMessage();
+        return "Ocorreu um erro inesperado. Tente de novo.";
     }
 }
