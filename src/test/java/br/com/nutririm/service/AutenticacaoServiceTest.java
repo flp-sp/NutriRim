@@ -1,11 +1,15 @@
 package br.com.nutririm.service;
 
 import br.com.nutririm.dao.NutricionistaDAO;
+import br.com.nutririm.dao.PacienteDAO;
 import br.com.nutririm.exception.ValidacaoException;
 import br.com.nutririm.model.Nutricionista;
+import br.com.nutririm.model.Paciente;
+import br.com.nutririm.model.Sexo;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
 
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -41,8 +45,70 @@ class AutenticacaoServiceTest {
         }
     }
 
+    // pacientes em memória, buscados pelo login sem diferenciar maiúsculas
+    private static class PacienteDAOMemoria extends PacienteDAO {
+        private final List<Paciente> pacientes = new ArrayList<>();
+
+        @Override
+        public void salvar(Paciente paciente) {
+            pacientes.add(paciente);
+        }
+
+        @Override
+        public Paciente buscarPorLogin(String login) {
+            return pacientes.stream().filter(p -> p.getLogin().equalsIgnoreCase(login)).findFirst().orElse(null);
+        }
+    }
+
     private final NutricionistaDAOMemoria dao = new NutricionistaDAOMemoria();
-    private final AutenticacaoService servico = new AutenticacaoService(dao, new SenhaService());
+    private final PacienteDAOMemoria pacienteDAO = new PacienteDAOMemoria();
+    private final SenhaService senhaService = new SenhaService();
+    private final AutenticacaoService servico = new AutenticacaoService(dao, pacienteDAO, senhaService);
+
+    private Paciente pacienteComSenha(String login, String senha) {
+        Paciente paciente = new Paciente(1, "Alberto Silva Santos", LocalDate.of(1960, 3, 10), Sexo.M);
+        paciente.setLogin(login);
+        paciente.setSenhaHash(senhaService.gerarHash(senha));
+        pacienteDAO.salvar(paciente);
+        return paciente;
+    }
+
+    @Test
+    void pacienteEntraComLoginESenha() throws Exception {
+        Paciente cadastrado = pacienteComSenha("AlbertoSantos", "kXKCQfsj");
+
+        Paciente logado = servico.entrarPaciente("AlbertoSantos", "kXKCQfsj");
+
+        assertSame(cadastrado, logado);
+        assertSame(logado, Sessao.getInstancia().getUsuario(Paciente.class));
+    }
+
+    @Test
+    void loginDoPacienteNaoDiferenciaMaiusculas() throws Exception {
+        pacienteComSenha("AlbertoSantos", "kXKCQfsj");
+        assertEquals("AlbertoSantos", servico.entrarPaciente(" albertosantos ", "kXKCQfsj").getLogin());
+    }
+
+    @Test
+    void senhaDoPacienteDiferenciaMaiusculas() {
+        pacienteComSenha("AlbertoSantos", "kXKCQfsj");
+        ValidacaoException erro = assertThrows(ValidacaoException.class,
+                () -> servico.entrarPaciente("AlbertoSantos", "kxkcqfsj"));
+        assertEquals("Login ou senha incorretos.", erro.getMessage());
+        assertFalse(Sessao.getInstancia().isLogado());
+    }
+
+    @Test
+    void pacienteInexistenteDaAMesmaMensagem() {
+        ValidacaoException erro = assertThrows(ValidacaoException.class,
+                () -> servico.entrarPaciente("NinguemAqui", "kXKCQfsj"));
+        assertEquals("Login ou senha incorretos.", erro.getMessage());
+    }
+
+    @Test
+    void loginDoPacienteComCamposVazios() {
+        assertThrows(ValidacaoException.class, () -> servico.entrarPaciente("  ", ""));
+    }
 
     @AfterEach
     void limparSessao() {

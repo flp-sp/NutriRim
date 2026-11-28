@@ -1,6 +1,7 @@
 package br.com.nutririm.service;
 
 import br.com.nutririm.dao.PacienteDAO;
+import br.com.nutririm.exception.DAOException;
 import br.com.nutririm.exception.ValidacaoException;
 import br.com.nutririm.model.EstagioDoenca;
 import br.com.nutririm.model.ModalidadeTratamento;
@@ -11,6 +12,7 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import java.sql.SQLException;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
@@ -19,6 +21,7 @@ import java.util.Set;
 import java.util.stream.Collectors;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -30,7 +33,7 @@ class PacienteServiceTest {
         private final List<Paciente> pacientes = new ArrayList<>();
 
         @Override
-        public void salvar(Paciente paciente) {
+        public void salvar(Paciente paciente) throws DAOException {
             paciente.setId(pacientes.size() + 1);
             pacientes.add(paciente);
         }
@@ -181,5 +184,59 @@ class PacienteServiceTest {
     void recusaSemNutricionistaLogado() {
         Sessao.getInstancia().encerrar();
         assertThrows(IllegalStateException.class, () -> servico.cadastrar(pacienteValido("Alberto Santos")));
+    }
+
+    @Test
+    void recusaValorQueNaoEhNumero() {
+        Paciente paciente = pacienteValido("Alberto Santos");
+        paciente.setLimiteProteina(Double.NaN);
+        assertThrows(ValidacaoException.class, () -> servico.cadastrar(paciente));
+    }
+
+    @Test
+    void nomeSemLetrasLatinasDaMensagemClara() {
+        ValidacaoException erro = assertThrows(ValidacaoException.class,
+                () -> servico.cadastrar(pacienteValido("李 王")));
+        assertTrue(erro.getMessage().contains("alfabeto latino"));
+    }
+
+    @Test
+    void loginPegoAoMesmoTempoTentaOProximoSufixo() throws Exception {
+        // simula outro cadastro gravando "AlbertoSantos" logo antes do nosso INSERT
+        PacienteDAOMemoria daoComCorrida = new PacienteDAOMemoria() {
+            private boolean primeiraVez = true;
+
+            @Override
+            public void salvar(Paciente paciente) throws DAOException {
+                if (primeiraVez) {
+                    primeiraVez = false;
+                    Paciente outro = pacienteValido("Alberto Outro Santos");
+                    outro.setLogin(paciente.getLogin());
+                    super.salvar(outro);
+                    throw new DAOException("Erro ao salvar o paciente", new SQLException("valor duplicado", "23505"));
+                }
+                super.salvar(paciente);
+            }
+        };
+        PacienteService servicoComCorrida = new PacienteService(daoComCorrida, new GeradorCredenciais(), senhaService);
+
+        CredenciaisPaciente credenciais = servicoComCorrida.cadastrar(pacienteValido("Alberto Santos"));
+
+        assertEquals("AlbertoSantos001", credenciais.login());
+    }
+
+    @Test
+    void outroErroDeBancoNaoTentaDeNovo() {
+        PacienteDAOMemoria daoComErro = new PacienteDAOMemoria() {
+            @Override
+            public void salvar(Paciente paciente) throws DAOException {
+                throw new DAOException("Erro ao salvar o paciente", new SQLException("sem conexão", "08006"));
+            }
+        };
+        PacienteService servicoComErro = new PacienteService(daoComErro, new GeradorCredenciais(), senhaService);
+
+        DAOException erro = assertThrows(DAOException.class,
+                () -> servicoComErro.cadastrar(pacienteValido("Alberto Santos")));
+        assertFalse(erro.violouUnicidade());
     }
 }

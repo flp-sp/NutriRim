@@ -87,6 +87,19 @@ public class PacienteDAO extends DAOBase<Paciente> {
         }
     }
 
+    // usado no login do paciente; não diferencia maiúsculas
+    public Paciente buscarPorLogin(String login) throws DAOException {
+        String sql = "SELECT " + COLUNAS + " FROM paciente WHERE lower(login) = lower(?)";
+        try (PreparedStatement ps = conexao().prepareStatement(sql)) {
+            ps.setString(1, login);
+            try (ResultSet rs = ps.executeQuery()) {
+                return rs.next() ? mapear(rs) : null;
+            }
+        } catch (SQLException e) {
+            throw new DAOException("Erro ao buscar o paciente pelo login", e);
+        }
+    }
+
     // logins já usados que começam com a base (ex.: AlbertoSantos, AlbertoSantos001...), sem diferenciar maiúsculas
     public Set<String> buscarLoginsComBase(String base) throws DAOException {
         String sql = "SELECT login FROM paciente WHERE lower(login) LIKE lower(?) ESCAPE '\\'";

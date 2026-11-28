@@ -28,6 +28,11 @@ public class Nutricionista extends Usuario {
         return email;
     }
 
+    @Override
+    public String getDescricaoPapel() {
+        return "Nutricionista";
+    }
+
     public String getEmail() {
         return email;
     }

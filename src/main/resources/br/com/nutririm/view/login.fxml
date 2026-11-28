@@ -6,6 +6,8 @@
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.PasswordField?>
 <?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ToggleButton?>
+<?import javafx.scene.control.ToggleGroup?>
 <?import javafx.scene.layout.ColumnConstraints?>
 <?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.HBox?>
@@ -31,12 +33,22 @@
         <VBox spacing="16" maxWidth="420" maxHeight="-Infinity">
             <VBox spacing="6">
                 <Label styleClass="titulo" text="Entrar"/>
-                <Label styleClass="subtitulo" wrapText="true" text="Acesse com seu e-mail e senha."/>
+                <Label fx:id="subtitulo" styleClass="subtitulo" wrapText="true"/>
             </VBox>
 
+            <fx:define>
+                <ToggleGroup fx:id="grupoPerfil"/>
+            </fx:define>
+            <HBox spacing="12">
+                <ToggleButton fx:id="opcaoPaciente" styleClass="opcao-perfil" text="Paciente"
+                              toggleGroup="$grupoPerfil" selected="true" maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+                <ToggleButton fx:id="opcaoNutricionista" styleClass="opcao-perfil" text="Nutricionista"
+                              toggleGroup="$grupoPerfil" maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+            </HBox>
+
             <VBox spacing="6">
-                <Label styleClass="rotulo-campo" text="E-mail"/>
-                <TextField fx:id="campoEmail" styleClass="campo" promptText="seu@email.com"/>
+                <Label fx:id="rotuloIdentificador" styleClass="rotulo-campo"/>
+                <TextField fx:id="campoIdentificador" styleClass="campo"/>
             </VBox>
 
             <VBox spacing="6">
@@ -49,7 +61,7 @@
             <Button fx:id="botaoEntrar" styleClass="botao-primario" text="Entrar" maxWidth="Infinity"
                     defaultButton="true" onAction="#entrar"/>
 
-            <HBox alignment="CENTER" spacing="2">
+            <HBox fx:id="linkCadastro" alignment="CENTER" spacing="2">
                 <Label styleClass="texto-secundario" text="Não tem conta?"/>
                 <Hyperlink styleClass="link" text="Criar conta" onAction="#abrirCadastro"/>
             </HBox>

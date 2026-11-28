@@ -58,6 +58,11 @@ public class Paciente extends Usuario {
         return login;
     }
 
+    @Override
+    public String getDescricaoPapel() {
+        return "Paciente";
+    }
+
     // idade na data de hoje
     public int calcularIdade() {
         return calcularIdade(LocalDate.now());

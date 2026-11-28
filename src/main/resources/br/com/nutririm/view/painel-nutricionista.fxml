@@ -15,7 +15,7 @@
             styleClass="painel-formulario">
 
     <left>
-        <fx:include source="barra-lateral-nutricionista.fxml"/>
+        <fx:include source="barra-lateral.fxml"/>
     </left>
 
     <center>

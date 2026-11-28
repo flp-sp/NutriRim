@@ -36,16 +36,21 @@ final class Campos {
         return valor == null ? 0 : valor;
     }
 
-    // aceita 70,5 / 70.5 / 2.000 / 2.000,5; campo vazio devolve null
+    // aceita 70,5 / 70.5 / 2000 / 2.000,5; campo vazio devolve null
     static Double numeroOpcional(TextField campo, String nome) throws ValidacaoException {
         String texto = campo.getText() == null ? "" : campo.getText().strip();
         if (texto.isEmpty()) {
             return null;
         }
+        if (!texto.matches("[0-9.,]+")) {
+            throw new ValidacaoException("Valor inválido para " + nome + ".");
+        }
         if (texto.contains(",")) {
-            texto = texto.replace(".", "").replace(",", ".");
+            texto = texto.replace(".", "").replace(",", ".");   // 2.000,5 -> 2000.5
         } else if (texto.matches("\\d{1,3}(\\.\\d{3})+")) {
-            texto = texto.replace(".", "");   // ponto de milhar, ex.: 2.000
+            // "2.000" pode ser dois mil ou dois; melhor pedir para digitar de novo do que gravar errado
+            throw new ValidacaoException("Valor ambíguo para " + nome
+                    + ". Escreva sem ponto de milhar (ex.: 2000) e use vírgula nos decimais (ex.: 12,5).");
         }
         try {
             return Double.parseDouble(texto);

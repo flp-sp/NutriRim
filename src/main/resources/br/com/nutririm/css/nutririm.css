@@ -242,3 +242,46 @@
     -fx-border-color: transparent;
     -fx-padding: 6 10;
 }
+
+/* Escolha entre paciente e nutricionista no login */
+.opcao-perfil {
+    -fx-background-color: -nr-superficie;
+    -fx-background-radius: 12;
+    -fx-border-color: -nr-borda;
+    -fx-border-radius: 12;
+    -fx-border-width: 1.5;
+    -fx-text-fill: -nr-texto;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-padding: 14 0;
+    -fx-cursor: hand;
+}
+
+.opcao-perfil:selected {
+    -fx-background-color: #eaf2f5;
+    -fx-border-color: -nr-primaria;
+}
+
+/* Botão de sair na barra lateral */
+.botao-sair {
+    -fx-background-color: rgba(255, 255, 255, 0.1);
+    -fx-background-radius: 8;
+    -fx-text-fill: white;
+    -fx-padding: 6 0;
+    -fx-cursor: hand;
+}
+
+.botao-sair:hover {
+    -fx-background-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Linhas "rótulo   valor" do painel do paciente */
+.dado-rotulo {
+    -fx-text-fill: -nr-texto-secundario;
+    -fx-min-width: 130px;
+}
+
+.dado-valor {
+    -fx-text-fill: -nr-texto;
+    -fx-font-weight: bold;
+}

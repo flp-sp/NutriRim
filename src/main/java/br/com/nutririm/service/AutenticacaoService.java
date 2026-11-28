@@ -1,9 +1,11 @@
 package br.com.nutririm.service;
 
 import br.com.nutririm.dao.NutricionistaDAO;
+import br.com.nutririm.dao.PacienteDAO;
 import br.com.nutririm.exception.DAOException;
 import br.com.nutririm.exception.ValidacaoException;
 import br.com.nutririm.model.Nutricionista;
+import br.com.nutririm.model.Paciente;
 
 import java.util.Locale;
 import java.util.regex.Pattern;
@@ -19,14 +21,16 @@ public class AutenticacaoService {
     private static final Pattern FORMATO_EMAIL = Pattern.compile("^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$");
 
     private final NutricionistaDAO nutricionistaDAO;
+    private final PacienteDAO pacienteDAO;
     private final SenhaService senhaService;
 
     public AutenticacaoService() {
-        this(new NutricionistaDAO(), new SenhaService());
+        this(new NutricionistaDAO(), new PacienteDAO(), new SenhaService());
     }
 
-    public AutenticacaoService(NutricionistaDAO nutricionistaDAO, SenhaService senhaService) {
+    public AutenticacaoService(NutricionistaDAO nutricionistaDAO, PacienteDAO pacienteDAO, SenhaService senhaService) {
         this.nutricionistaDAO = nutricionistaDAO;
+        this.pacienteDAO = pacienteDAO;
         this.senhaService = senhaService;
     }
 
@@ -49,7 +53,15 @@ public class AutenticacaoService {
 
         Nutricionista nutricionista = new Nutricionista(nomeLimpo, emailLimpo);
         nutricionista.setSenhaHash(senhaService.gerarHash(senha));
-        nutricionistaDAO.salvar(nutricionista);
+        try {
+            nutricionistaDAO.salvar(nutricionista);
+        } catch (DAOException e) {
+            // outro cadastro com o mesmo e-mail entrou entre a verificação acima e o INSERT
+            if (e.violouUnicidade()) {
+                throw new ValidacaoException("Já existe uma conta com este e-mail.");
+            }
+            throw e;
+        }
         return nutricionista;
     }
 
@@ -68,6 +80,22 @@ public class AutenticacaoService {
 
         Sessao.getInstancia().iniciar(nutricionista);
         return nutricionista;
+    }
+
+    // login gerado no cadastro (sem diferenciar maiúsculas) e a senha de 8 letras
+    public Paciente entrarPaciente(String login, String senha) throws ValidacaoException, DAOException {
+        String loginLimpo = limpar(login);
+        if (loginLimpo.isEmpty() || senha == null || senha.isEmpty()) {
+            throw new ValidacaoException("Informe o login e a senha.");
+        }
+
+        Paciente paciente = pacienteDAO.buscarPorLogin(loginLimpo);
+        if (paciente == null || !senhaService.verificar(senha, paciente.getSenhaHash())) {
+            throw new ValidacaoException("Login ou senha incorretos.");
+        }
+
+        Sessao.getInstancia().iniciar(paciente);
+        return paciente;
     }
 
     public void sair() {

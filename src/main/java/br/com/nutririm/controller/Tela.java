@@ -8,7 +8,8 @@ public enum Tela {
     LOGIN("login.fxml"),
     CADASTRO_NUTRICIONISTA("cadastro-nutricionista.fxml"),
     PAINEL_NUTRICIONISTA("painel-nutricionista.fxml"),
-    CADASTRO_PACIENTE("cadastro-paciente.fxml");
+    CADASTRO_PACIENTE("cadastro-paciente.fxml"),
+    PAINEL_PACIENTE("painel-paciente.fxml");
 
     private final String arquivo;
 

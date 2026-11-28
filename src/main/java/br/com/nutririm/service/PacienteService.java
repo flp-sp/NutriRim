@@ -16,6 +16,7 @@ public class PacienteService {
 
     private static final int TAMANHO_MAXIMO_NOME = 120;
     private static final int TAMANHO_MAXIMO_TEXTO = 255;
+    private static final int MAXIMO_TENTATIVAS_LOGIN = 3;
 
     private final PacienteDAO pacienteDAO;
     private final GeradorCredenciais gerador;
@@ -41,15 +42,28 @@ public class PacienteService {
         Nutricionista nutricionista = Sessao.getInstancia().getUsuario(Nutricionista.class);
         validar(paciente);
 
-        String base = gerador.gerarLoginBase(paciente.getNome());
-        String login = gerador.escolherLogin(base, pacienteDAO.buscarLoginsComBase(base));
+        String base;
+        try {
+            base = gerador.gerarLoginBase(paciente.getNome());
+        } catch (IllegalArgumentException e) {
+            throw new ValidacaoException("Não foi possível gerar o login com este nome. Use letras do alfabeto latino.");
+        }
         String senha = gerador.gerarSenha();
-
         paciente.setIdNutricionista(nutricionista.getId());
-        paciente.setLogin(login);
         paciente.setSenhaHash(senhaService.gerarHash(senha));
-        pacienteDAO.salvar(paciente);
-        return new CredenciaisPaciente(login, senha);
+
+        // se outro cadastro pegar o mesmo login ao mesmo tempo, o banco recusa (UNIQUE) e tentamos o próximo sufixo
+        for (int tentativa = 1; ; tentativa++) {
+            paciente.setLogin(gerador.escolherLogin(base, pacienteDAO.buscarLoginsComBase(base)));
+            try {
+                pacienteDAO.salvar(paciente);
+                return new CredenciaisPaciente(paciente.getLogin(), senha);
+            } catch (DAOException e) {
+                if (!e.violouUnicidade() || tentativa == MAXIMO_TENTATIVAS_LOGIN) {
+                    throw e;
+                }
+            }
+        }
     }
 
     void validar(Paciente p) throws ValidacaoException {
@@ -114,6 +128,9 @@ public class PacienteService {
     // campo no formato "o peso"; zero é tratado como não informado; o máximo vem do tamanho das colunas no banco
     private static void exigirPositivo(double valor, String campo, double maximo) throws ValidacaoException {
         String campoMaiusculo = Character.toUpperCase(campo.charAt(0)) + campo.substring(1);
+        if (!Double.isFinite(valor)) {
+            throw new ValidacaoException("Valor inválido para " + campo + ".");
+        }
         if (valor == 0) {
             throw new ValidacaoException("Informe " + campo + ".");
         }

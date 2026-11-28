@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="br.com.nutririm.controller.PainelPacienteController"
+            styleClass="painel-formulario">
+
+    <left>
+        <fx:include source="barra-lateral.fxml"/>
+    </left>
+
+    <center>
+        <ScrollPane styleClass="rolagem" fitToWidth="true">
+            <VBox spacing="24">
+                <padding>
+                    <Insets top="32" right="40" bottom="32" left="40"/>
+                </padding>
+
+                <VBox spacing="4">
+                    <Label fx:id="saudacao" styleClass="titulo"/>
+                    <Label fx:id="resumo" styleClass="subtitulo"/>
+                </VBox>
+
+                <GridPane hgap="20" vgap="20">
+                    <columnConstraints>
+                        <ColumnConstraints percentWidth="50"/>
+                        <ColumnConstraints percentWidth="50"/>
+                    </columnConstraints>
+
+                    <VBox styleClass="cartao" spacing="12" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                        <Label styleClass="titulo-secao" text="Seus dados"/>
+                        <GridPane fx:id="tabelaDados" styleClass="lista-dados" hgap="12" vgap="8"/>
+                    </VBox>
+
+                    <VBox styleClass="cartao" spacing="12" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                        <Label styleClass="titulo-secao" text="Tratamento"/>
+                        <GridPane fx:id="tabelaTratamento" styleClass="lista-dados" hgap="12" vgap="8"/>
+                    </VBox>
+
+                    <VBox styleClass="cartao" spacing="12" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                        <Label styleClass="titulo-secao" text="Prescrição vigente (limites por dia)"/>
+                        <GridPane fx:id="tabelaPrescricao" styleClass="lista-dados" hgap="12" vgap="8"/>
+                    </VBox>
+
+                    <VBox styleClass="cartao" spacing="12" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                        <Label styleClass="titulo-secao" text="Último exame"/>
+                        <GridPane fx:id="tabelaExame" styleClass="lista-dados" hgap="12" vgap="8"/>
+                    </VBox>
+                </GridPane>
+            </VBox>
+        </ScrollPane>
+    </center>
+</BorderPane>

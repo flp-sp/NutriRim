@@ -26,6 +26,9 @@ public abstract class Usuario {
     // e-mail para o nutricionista, login gerado para o paciente
     public abstract String getIdentificadorLogin();
 
+    // "Nutricionista" ou "Paciente", usado nas telas
+    public abstract String getDescricaoPapel();
+
     public int getId() {
         return id;
     }
