@@ -132,7 +132,7 @@ Arquivo: [docs/diagramas/componentes.puml](docs/diagramas/componentes.puml)
 - [x] Exceções próprias (`DAOException`, `ValidacaoException`, `ChatbotException`, `ConfiguracaoException`) tratadas e convertidas em mensagem para o usuário
 - [x] Testes automatizados (JUnit) das regras de negócio: `mvn test`
 - [x] Script SQL testado num PostgreSQL limpo
-- [ ] Teste com o banco do Neon e a chave real do Gemini (feito por cada integrante no próprio `.env`)
+- [x] Teste com o banco do Neon e a chave real do Gemini (feito por cada integrante no próprio `.env`)
 
 ## Como rodar
 1. Instalar Java 21 (LTS) ou superior e Maven 3.9 ou superior.
