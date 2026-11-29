@@ -5,7 +5,10 @@ Sistema de acompanhamento de pacientes renais: nutricionistas gerenciam paciente
 > Projeto com fins acadêmicos. Não deve ser utilizado em situações reais, e os dados gerados não devem ser tratados como verdadeiros.
 
 ## Integrantes
-[PREENCHER: nomes dos integrantes do grupo]
+- Francisco Felipe Sampaio Neto
+- Raimundo José de Sousa Neto
+- José Victor de Moura Rufino
+- Carlos Eduardo Brito Portela
 
 ## O sistema
 - **Nutricionista**: cria a própria conta, entra com e-mail e senha, cadastra pacientes com dados clínicos, exames e prescrição (limites diários de proteína, sódio, potássio, fósforo e líquidos) e acompanha a lista dos seus pacientes. No cadastro o sistema gera o login e a senha do paciente.
@@ -110,8 +113,17 @@ Arquivo: [docs/diagramas/componentes.puml](docs/diagramas/componentes.puml)
 - **Externos**: PostgreSQL no Neon (JDBC) e API do Gemini (HTTP).
 
 ## Protótipo e usabilidade
-- Figma: [PREENCHER: link do protótipo]
-- Avaliação pelas heurísticas de Nielsen: [PREENCHER: resumo]
+- Protótipos do sistema: [docs/prototipos-telas/](docs/prototipos-telas/), com as telas de login, cadastro, chatbot, dashboard e painéis. Não há protótipo publicado no Figma.
+- Avaliação pelas heurísticas de Nielsen: inspeção visual dos protótipos e da interface implementada (FXML/CSS), sem teste com usuários. Foram considerados apenas elementos visíveis, sem inferir funcionalidades a partir das imagens.
+
+| Heurística | Evidência observada | Ponto de atenção |
+|------------|---------------------|------------------|
+| Visibilidade do estado do sistema | Mensagens de erro e sucesso com fundo próprio, balões de erro no chat e item de menu ativo realçado | O carregamento é indicado por texto ("Carregando..."); um indicador visual pode facilitar |
+| Consistência e padrões | Mesma paleta azul, cartões com borda arredondada e barra lateral presente nas telas internas | Manter os mesmos rótulos e estilos nas telas novas |
+| Correspondência com o mundo real | Rótulos como "Entrar", "Refeições do dia" e "Consumo do dia" usam termos do cotidiano | Revisar os termos clínicos com o nutricionista |
+| Reconhecimento em vez de lembrança | Campos com rótulo acima, seleção com "Selecione" e nome/papel do usuário na barra lateral | O cadastro reúne muitos campos; os cartões ajudam, mas a densidade merece revisão |
+| Prevenção de erros | Campos opcionais marcados no rótulo e mensagens de erro em cor dedicada | Deixar claro o formato esperado antes do envio |
+| Estética minimalista e ajuda | Fundo claro, espaçamento entre cartões, rodapé com aviso acadêmico e aviso de estimativas no chat | Telas menores podem exigir atenção ao tamanho dos avisos |
 
 ## Padrões de projeto
 - **MVC**: telas em FXML (View), controllers que só cuidam da tela (Controller) e o núcleo em model/service/dao. O núcleo não importa nada do JavaFX, então dá para testar as regras sem abrir janela.
