@@ -5,7 +5,7 @@
 - Requisitos relacionados: `RF04`, `RF05`, `RF06`, `RF07` e `RNF02`
 
 ## Como funciona
-API gratuita do Gemini (Gemini Free), com a chave guardada no `.env`.
+API gratuita do Gemini (Gemini Free), com a chave guardada no `.env`. O modelo padrão é `gemini-flash-lite-latest`, definido em `GeminiClient` e configurável por `GEMINI_MODEL`. Esse modelo foi escolhido por responder de forma consistente nos testes com a chave do projeto, sem custo. Se o provedor devolver 503 por alta demanda, basta trocar `GEMINI_MODEL` no `.env` para outro modelo disponível na conta.
 
 ## Registro de alimento
 Um prompt é enviado à API com a descrição da refeição feita pelo paciente e com a instrução sobre o formato da saída. A resposta deve ser um JSON seguindo o exemplo:

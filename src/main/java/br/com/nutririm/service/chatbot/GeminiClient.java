@@ -22,7 +22,7 @@ import java.time.Duration;
 public class GeminiClient {
 
     private static final String URL_PADRAO = "https://generativelanguage.googleapis.com/v1beta";
-    private static final String MODELO_PADRAO = "gemini-flash-latest";
+    private static final String MODELO_PADRAO = "gemini-flash-lite-latest";
     private static final Duration TEMPO_CONEXAO = Duration.ofSeconds(10);
     private static final Duration TEMPO_RESPOSTA = Duration.ofSeconds(60);
 
