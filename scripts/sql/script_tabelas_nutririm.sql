@@ -73,3 +73,12 @@ CREATE TABLE metrica_diaria (
     total_fosforo NUMERIC(10, 2) NOT NULL DEFAULT 0,
     UNIQUE (id_paciente, data)  -- uma metrica por paciente por dia
 );
+
+CREATE TABLE prompt (
+    id SERIAL PRIMARY KEY,
+    data_horario TIMESTAMP NOT NULL,
+    tipo CHAR(1) NOT NULL CHECK (tipo IN ('R', 'D')),
+    prompt_usuario TEXT NOT NULL,
+    resposta_modelo TEXT,
+    id_paciente INT NOT NULL REFERENCES paciente (id)
+);
