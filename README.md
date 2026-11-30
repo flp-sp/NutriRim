@@ -37,11 +37,24 @@ A lista completa de funcionalidades está em [docs/DOCS.md](docs/DOCS.md).
 ![Modelo lógico](docs/diagramas/database/Modelagem_Logica_Db.png)
 
 ## Diagramas UML
-- Casos de uso: [docs/diagramas/caso-de-uso.puml](docs/diagramas/caso-de-uso.puml)
-- Classes: [docs/diagramas/classes.puml](docs/diagramas/classes.puml)
+
+As imagens abaixo são geradas a partir dos arquivos PlantUML (`.puml`) em [docs/diagramas/](docs/diagramas/). Clique na imagem para abri-la em tamanho real.
+
+### Casos de uso
+![Diagrama de casos de uso](docs/diagramas/caso-de-uso.svg)
+
+Fonte PlantUML: [docs/diagramas/caso-de-uso.puml](docs/diagramas/caso-de-uso.puml)
+
+### Classes
+![Diagrama de classes](docs/diagramas/classes.svg)
+
+O diagrama é largo: abra a imagem em tamanho real (ou o `.puml` no editor) para ler o conteúdo.
+Fonte PlantUML: [docs/diagramas/classes.puml](docs/diagramas/classes.puml)
 
 ## Diagrama de componentes
-Arquivo: [docs/diagramas/componentes.puml](docs/diagramas/componentes.puml)
+![Diagrama de componentes](docs/diagramas/componentes.svg)
+
+Fonte PlantUML: [docs/diagramas/componentes.puml](docs/diagramas/componentes.puml)
 
 - **View** (FXML + CSS): telas em `src/main/resources/br/com/nutririm/view`.
 - **Controller**: um controller por tela, mais `Navegador` (troca de telas) e `Tarefas` (roda o acesso ao banco e ao Gemini fora da thread da tela).
