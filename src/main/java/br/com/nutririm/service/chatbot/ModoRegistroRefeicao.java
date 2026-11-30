@@ -4,6 +4,7 @@ import br.com.nutririm.exception.ChatbotException;
 import br.com.nutririm.exception.DAOException;
 import br.com.nutririm.exception.ValidacaoException;
 import br.com.nutririm.model.Refeicao;
+import br.com.nutririm.model.TipoPrompt;
 import br.com.nutririm.service.RefeicaoService;
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
@@ -41,6 +42,11 @@ public class ModoRegistroRefeicao implements ModoChatbot {
 
     public ModoRegistroRefeicao(RefeicaoService refeicaoService) {
         this.refeicaoService = refeicaoService;
+    }
+
+    @Override
+    public TipoPrompt tipo() {
+        return TipoPrompt.REFEICAO;
     }
 
     @Override

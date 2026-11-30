@@ -7,6 +7,7 @@ import br.com.nutririm.model.MetricaDiaria;
 import br.com.nutririm.model.Paciente;
 import br.com.nutririm.model.Refeicao;
 import br.com.nutririm.model.Sexo;
+import br.com.nutririm.model.TipoPrompt;
 import br.com.nutririm.service.RefeicaoService;
 import br.com.nutririm.service.Sessao;
 import org.junit.jupiter.api.AfterEach;
@@ -73,6 +74,11 @@ class ModoRegistroRefeicaoTest {
     @AfterEach
     void sair() {
         Sessao.getInstancia().encerrar();
+    }
+
+    @Test
+    void tipoDoPromptEhRefeicao() {
+        assertEquals(TipoPrompt.REFEICAO, modo.tipo());
     }
 
     @Test

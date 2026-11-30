@@ -3,12 +3,16 @@ package br.com.nutririm.service.chatbot;
 import br.com.nutririm.exception.ChatbotException;
 import br.com.nutririm.exception.DAOException;
 import br.com.nutririm.exception.ValidacaoException;
+import br.com.nutririm.model.TipoPrompt;
 
 /**
  * Modo de conversa do chatbot (padrão Strategy). Cada modo decide o que pedir ao Gemini
  * e o que fazer com a resposta; o ChatbotService não precisa saber qual modo está ativo.
  */
 public interface ModoChatbot {
+
+    // tipo gravado na tabela prompt ('R' para refeição, 'D' para dúvida)
+    TipoPrompt tipo();
 
     // instrução de sistema enviada ao Gemini
     String montarInstrucao(ContextoConversa contexto) throws DAOException;

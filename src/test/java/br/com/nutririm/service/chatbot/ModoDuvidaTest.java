@@ -7,6 +7,7 @@ import br.com.nutririm.model.MetricaDiaria;
 import br.com.nutririm.model.ModalidadeTratamento;
 import br.com.nutririm.model.Paciente;
 import br.com.nutririm.model.Sexo;
+import br.com.nutririm.model.TipoPrompt;
 import br.com.nutririm.service.Sessao;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
@@ -62,6 +63,11 @@ class ModoDuvidaTest {
     @AfterEach
     void sair() {
         Sessao.getInstancia().encerrar();
+    }
+
+    @Test
+    void tipoDoPromptEhDuvida() {
+        assertEquals(TipoPrompt.DUVIDA, modo.tipo());
     }
 
     @Test
