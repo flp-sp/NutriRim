@@ -4,6 +4,7 @@ import br.com.nutririm.dao.MetricaDiariaDAO;
 import br.com.nutririm.exception.DAOException;
 import br.com.nutririm.model.ConsumoNutriente;
 import br.com.nutririm.model.Paciente;
+import br.com.nutririm.model.TipoPrompt;
 
 import java.text.NumberFormat;
 import java.time.LocalDate;
@@ -39,6 +40,11 @@ public class ModoDuvida implements ModoChatbot {
 
     public ModoDuvida(MetricaDiariaDAO metricaDAO) {
         this.metricaDAO = metricaDAO;
+    }
+
+    @Override
+    public TipoPrompt tipo() {
+        return TipoPrompt.DUVIDA;
     }
 
     @Override

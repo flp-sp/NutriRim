@@ -72,6 +72,15 @@ package model {
     +adicionar(refeicao: Refeicao): void
   }
 
+  class Prompt {
+    -id: int
+    -idPaciente: int
+    -dataHorario: LocalDateTime
+    -tipo: TipoPrompt
+    -promptUsuario: String
+    -respostaModelo: String
+  }
+
   enum Sexo {
     M
     F
@@ -92,6 +101,12 @@ package model {
     HEMODIALISE
     DIALISE_PERITONEAL
     POS_TRANSPLANTE
+  }
+
+  enum TipoPrompt {
+    REFEICAO
+    DUVIDA
+    +fromCodigo(codigo: String): TipoPrompt
   }
 
   class ConsumoNutriente <<record>> {
@@ -143,6 +158,8 @@ package dao {
     +compararComPrescricao(id: int, data: LocalDate): List<ConsumoNutriente>
     +buscarPorPacienteEData(id: int, data: LocalDate): MetricaDiaria
   }
+
+  class PromptDAO
 }
 
 package config {
@@ -211,6 +228,7 @@ package service {
 
   package chatbot {
     interface ModoChatbot <<Strategy>> {
+      +tipo(): TipoPrompt
       +montarInstrucao(contexto: ContextoConversa): String
       +respostaEmJson(): boolean
       +tratarResposta(contexto: ContextoConversa, mensagem: String, textoModelo: String): RespostaChatbot
@@ -225,6 +243,7 @@ package service {
     class ModoDuvida
 
     class ChatbotService {
+      -promptDAO: PromptDAO
       +enviar(mensagem: String, modo: ModoChatbot): RespostaChatbot
     }
 
@@ -256,15 +275,18 @@ Usuario <|-- Paciente
 Nutricionista "1" --> "0..*" Paciente
 Paciente "1" --> "0..*" Refeicao
 Paciente "1" --> "0..*" MetricaDiaria
+Paciente "1" --> "0..*" Prompt
 Paciente --> Sexo
 Paciente --> EstagioDoenca
 Paciente --> ModalidadeTratamento
+Prompt --> TipoPrompt
 
 DAO <|.. DAOBase
 DAOBase <|-- NutricionistaDAO
 DAOBase <|-- PacienteDAO
 DAOBase <|-- RefeicaoDAO
 DAOBase <|-- MetricaDiariaDAO
+DAOBase <|-- PromptDAO
 DAOBase ..> ConexaoBD
 ConexaoBD ..> Ambiente
 
@@ -284,7 +306,9 @@ Sessao --> HistoricoConversa
 
 ModoChatbot <|.. ModoRegistroRefeicao
 ModoChatbot <|.. ModoDuvida
+ModoChatbot --> TipoPrompt
 ChatbotService --> GeminiClient
+ChatbotService --> PromptDAO
 ChatbotService ..> ModoChatbot
 ModoRegistroRefeicao --> RefeicaoService
 ModoDuvida --> MetricaDiariaDAO

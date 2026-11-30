@@ -7,7 +7,7 @@ import java.util.List;
 /**
  * Operações básicas de banco para uma entidade do tipo T.
  *
- * @param <T> classe do model (Nutricionista, Paciente, Refeicao ou MetricaDiaria)
+ * @param <T> classe do model (Nutricionista, Paciente, Refeicao, MetricaDiaria ou Prompt)
  */
 public interface DAO<T> {
 

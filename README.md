@@ -41,6 +41,7 @@ erDiagram
     NUTRICIONISTA ||--o{ PACIENTE : acompanha
     PACIENTE ||--o{ REFEICAO : registra
     PACIENTE ||--o{ METRICA_DIARIA : "tem uma por dia"
+    PACIENTE ||--o{ PROMPT : envia
 
     NUTRICIONISTA {
         int id_nutricionista PK
@@ -95,6 +96,14 @@ erDiagram
         numeric total_sodio
         numeric total_potassio
         numeric total_fosforo
+    }
+    PROMPT {
+        int id PK
+        int id_paciente FK
+        timestamp data_horario
+        char tipo
+        text prompt_usuario
+        text resposta_modelo
     }
 ```
 

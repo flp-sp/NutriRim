@@ -71,15 +71,26 @@ Consolidado diário dos nutrientes consumidos, somando as refeições do dia. É
 - `total_potassio`: soma de potássio no dia (mg)
 - `total_fosforo`: soma de fósforo no dia (mg)
 
+## Prompt
+Registro interno das mensagens enviadas ao chatbot e das respostas mostradas ao paciente. Serve para a equipe de desenvolvimento analisar o uso do modelo; não há tela para consulta no sistema.
+
+- `id` (PK): identificador único do registro
+- `id_paciente` (FK): paciente que enviou a mensagem
+- `data_horario`: momento em que a mensagem foi enviada
+- `tipo` (R ou D): `R` para registro de refeição e `D` para dúvidas
+- `prompt_usuario`: texto enviado pelo paciente ao modelo
+- `resposta_modelo`: resposta mostrada ao paciente; no modo de refeição é o resumo exibido. Fica nula quando a API falha ou a resposta não pode ser tratada
+
 # Relacionamentos
 
 - Nutricionista 1 --- N Paciente: um nutricionista acompanha vários pacientes
 - Paciente 1 --- N Refeicao: um paciente registra várias refeições
 - Paciente 1 --- N Metrica_diaria: um paciente tem uma métrica por dia
+- Paciente 1 --- N Prompt: um paciente envia vários prompts ao chatbot
 
 # Regras
 
-- Tabelas no banco: `nutricionista`, `paciente`, `refeicao` e `metrica_diaria`, com as colunas descritas acima. Script em `scripts/sql/script_tabelas_nutririm.sql`.
+- Tabelas no banco: `nutricionista`, `paciente`, `refeicao`, `metrica_diaria` e `prompt`, com as colunas descritas acima. Script em `scripts/sql/script_tabelas_nutririm.sql`.
 - Antropometria, exame e prescrição são dados atuais armazenados em `paciente`; não há histórico desses registros.
 - Idade e IMC não são armazenados, são calculados. IMC = peso (kg) / altura (m)².
 - TFGe é informada pelo nutricionista no cadastro. Cálculo pela equação CKD-EPI: a definir (exige creatinina, que não está no modelo).
@@ -87,3 +98,4 @@ Consolidado diário dos nutrientes consumidos, somando as refeições do dia. É
 - Apenas uma métrica diária por paciente por data.
 - Senha armazenada somente como hash.
 - CRUD conforme a necessidade de cada funcionalidade.
+- A tabela `prompt` é apenas para análise interna da equipe; não há tela de consulta.
