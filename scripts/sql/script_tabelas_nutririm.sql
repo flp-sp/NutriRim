@@ -80,5 +80,5 @@ CREATE TABLE prompt (
     tipo CHAR(1) NOT NULL CHECK (tipo IN ('R', 'D')),
     prompt_usuario TEXT NOT NULL,
     resposta_modelo TEXT,
-    id_paciente INT NOT NULL REFERENCES paciente (id)
+    id_paciente INT NOT NULL REFERENCES paciente (id_paciente)
 );
