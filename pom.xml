@@ -6,7 +6,7 @@
 
     <groupId>br.com.nutririm</groupId>
     <artifactId>nutririm</artifactId>
-    <version>1.0.0-SNAPSHOT</version>
+    <version>v0.1.0</version>
     <name>NutriRim</name>
     <description>Sistema de acompanhamento de pacientes renais</description>
 
